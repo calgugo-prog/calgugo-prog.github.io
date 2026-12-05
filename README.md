@@ -6,8 +6,10 @@ Página que presenta las apps gratuitas de la familia Compass. / Landing page fo
 
 | App | Web | English | Claude |
 |---|---|---|---|
-| Research Compass | https://calgugo-prog.github.io/research-compass/ | https://calgugo-prog.github.io/research-compass/en/ | https://claude.ai/artifact/SqYhK6Fuv1dQ2QQZJDeoJt |
-| Data Compass | https://calgugo-prog.github.io/data-compass/ | https://calgugo-prog.github.io/data-compass/en/ | https://claude.ai/artifact/9E2j2PDQpx9BPHyGkFWDRh |
+| Strategy Compass (Norte / North) | https://calgugo-prog.github.io/strategy-compass/ | https://calgugo-prog.github.io/strategy-compass/en/ | https://claude.ai/artifact/LUCaNyLbgWD8o2b1bVVdLW |
+| Research Compass (Este / East) | https://calgugo-prog.github.io/research-compass/ | https://calgugo-prog.github.io/research-compass/en/ | https://claude.ai/artifact/SqYhK6Fuv1dQ2QQZJDeoJt |
+| Data Compass (Oeste / West) | https://calgugo-prog.github.io/data-compass/ | https://calgugo-prog.github.io/data-compass/en/ | https://claude.ai/artifact/9E2j2PDQpx9BPHyGkFWDRh |
+| Sur / South | Próximamente / Coming soon | | |
 
 ### Agregar una app nueva / Add a new app
 1. Agrega su ícono y capturas a `img/`.

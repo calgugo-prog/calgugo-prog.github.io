@@ -5,6 +5,17 @@ U = "https://calgugo-prog.github.io/"
 E = html.escape
 
 APPS = [
+ {"id":"sc","name":"Strategy Compass","icon":"img/sc-icon.png","a":"#FF8A80","b":"#D7263D","bg":"#FFF0EE","bgd":"#24080D","ink":"#A4133C","inkd":"#FFB3B0",
+  "web":U+"strategy-compass/","en":U+"strategy-compass/en/","claude":"https://claude.ai/artifact/LUCaNyLbgWD8o2b1bVVdLW","gh":"https://github.com/calgugo-prog/strategy-compass",
+  "shots":{"es":["img/sc-home-es.webp","img/sc-plan-es.webp"],"en":["img/sc-home-en.webp","img/sc-plan-en.webp"]},
+  "tag":{"es":"Tu brújula para decidir hacia dónde ir","en":"Your compass to decide where to go"},
+  "desc":{"es":"Haz un benchmark competitivo en 3 pasos, mide tu mercado, lee el entorno y convierte todo en elecciones estratégicas y un plan en una página listo para presentar.",
+          "en":"Build a competitive benchmark in 3 steps, measure your market, read the environment and turn it all into strategic choices and a one-page plan ready to present."},
+  "stats":[("15",{"es":"tipos de benchmark","en":"benchmark types"}),("34",{"es":"tendencias","en":"trends"}),("26",{"es":"marcos estratégicos","en":"strategy frameworks"}),("18",{"es":"modelos de negocio","en":"business models"})],
+  "str":{"es":["Benchmark de cualquier tipo, local, glocal o global, por tamaño y crecimiento","Participación de mercado, HHI, TAM/SAM/SOM, crecimiento, GE-McKinsey y BCG","Radar de tendencias, incertidumbres críticas y escenarios de futuro","PESTEL, 5 fuerzas y FODA con estrategias TOWS","Elecciones Playing to Win, modelo de negocio y economía unitaria","Plan estratégico descargable y propuesta experta en 5 horas"],
+         "en":["Any type of benchmark, local, glocal or global, by size and growth","Market share, HHI, TAM/SAM/SOM, growth, GE-McKinsey and BCG","Trend radar, critical uncertainties and future scenarios","PESTEL, 5 forces and SWOT with TOWS strategies","Playing to Win choices, business model and unit economics","A downloadable strategic plan and an expert proposal within 5 hours"]},
+  "for":{"es":["Líderes y directivos","Estrategia y negocio","Product managers","Emprendedores","Consultores"],"en":["Leaders and executives","Strategy and business","Product managers","Founders","Consultants"]},
+  "q":{"es":"¿Hacia dónde vamos y cómo ganamos?","en":"Where are we going, and how do we win?"},"dir":{"es":"Norte","en":"North"}},
  {"id":"rc","name":"Research Compass","icon":"img/rc-icon.png","a":"#FFC629","b":"#7429D6","bg":"#FFF6D6","bgd":"#241C05","ink":"#5B1FB3","inkd":"#C9B5FF",
   "web":U+"research-compass/","en":U+"research-compass/en/","claude":"https://claude.ai/artifact/SqYhK6Fuv1dQ2QQZJDeoJt","gh":"https://github.com/calgugo-prog/research-compass",
   "shots":{"es":["img/rc-home-es.webp","img/rc-research-es.webp"],"en":["img/rc-home-en.webp","img/rc-research-en.webp"]},
@@ -15,7 +26,7 @@ APPS = [
   "str":{"es":["Recomienda métodos según la etapa del producto: antes, durante o después","Brief por rol, calculadora de muestra y costos, y reclutamiento con agenda","Sondeos rápidos y encuestas estándar: NPS, CSAT, CES, SUS y más","Analiza transcripciones y convierte hallazgos en insights","Revisa preguntas sesgadas y califica la severidad de problemas","Ruta para líderes: cuenta tu reto y pide una propuesta en 24 horas"],
          "en":["Recommends methods by product stage: before, during or after","Brief by role, sample and cost calculators, and recruiting with a schedule","Quick polls and standard surveys: NPS, CSAT, CES, SUS and more","Analyzes transcripts and turns findings into insights","Checks for leading questions and rates issue severity","A path for leaders: share your challenge and get a proposal in 24 hours"]},
   "for":{"es":["UX researchers","Diseño","Product managers","Líderes y emprendedores","Estudiantes"],"en":["UX researchers","Designers","Product managers","Leaders and founders","Students"]},
-  "q":{"es":"¿Qué necesitan las personas y por qué?","en":"What do people need, and why?"}},
+  "q":{"es":"¿Qué necesitan las personas y por qué?","en":"What do people need, and why?"},"dir":{"es":"Este","en":"East"}},
  {"id":"dc","name":"Data Compass","icon":"img/dc-icon.png","a":"#22D3EE","b":"#2F5BFF","bg":"#EAF0FF","bgd":"#0B1633","ink":"#1D3FD6","inkd":"#A9BEFF",
   "web":U+"data-compass/","en":U+"data-compass/en/","claude":"https://claude.ai/artifact/9E2j2PDQpx9BPHyGkFWDRh","gh":"https://github.com/calgugo-prog/data-compass",
   "shots":{"es":["img/dc-home-es.webp","img/dc-graf-es.webp"],"en":["img/dc-home-en.webp","img/dc-graf-en.webp"]},
@@ -26,35 +37,35 @@ APPS = [
   "str":{"es":["Recomienda el método según tu objetivo, tus datos y el tiempo que tienes","Ruta de 8 fases con listas de verificación y plantillas descargables","Calculadoras de muestra, pruebas A/B, correlación, NPS y más","Perfila tu CSV: faltantes, duplicados, atípicos y alertas, sin subirlo","Revisa tu conclusión contra 44 sesgos y aprende a presentar resultados","Ruta para líderes: arma tu solicitud y recibe una propuesta en 5 horas"],
          "en":["Recommends the method by your goal, your data and the time you have","An 8-phase route with checklists and downloadable templates","Calculators for sample size, A/B tests, correlation, NPS and more","Profiles your CSV: missing values, duplicates, outliers and alerts, without uploading it","Checks your conclusion against 44 biases and teaches you to present results","A path for leaders: build your request and get a proposal in 5 hours"]},
   "for":{"es":["Analistas de datos","Product managers","Marketing y negocio","Líderes y emprendedores","Estudiantes"],"en":["Data analysts","Product managers","Marketing and business","Leaders and founders","Students"]},
-  "q":{"es":"¿Qué dicen los números y qué hacemos con ellos?","en":"What do the numbers say, and what do we do about it?"}},
+  "q":{"es":"¿Qué dicen los números y qué hacemos con ellos?","en":"What do the numbers say, and what do we do about it?"},"dir":{"es":"Oeste","en":"West"}},
 ]
 
 T = {
  "es": dict(lang="es",title="Compass · Herramientas para decidir con evidencia · Carlos Gutiérrez",
-  desc="Apps gratuitas de Carlos Gutiérrez para investigar con personas y analizar datos con rigor: Research Compass y Data Compass. En español e inglés, instalables y privadas.",
-  nav=["Apps","¿Cuál uso?","Sobre mí"],other="English",otherhref="en/",
+  desc="Apps gratuitas de Carlos Gutiérrez para decidir con evidencia: Strategy Compass (estrategia y mercado), Research Compass (personas) y Data Compass (datos). En español e inglés, instalables y privadas.",
+  nav=["La brújula","Apps","¿Cuál uso?","Sobre mí"],other="English",otherhref="en/",
   h1="Herramientas para decidir con evidencia",
-  sub="Apps gratuitas para investigar con personas y analizar datos con rigor. Te dicen qué hacer, cómo hacerlo y en qué fijarte para no engañarte.",
+  sub="Una familia de apps gratuitas que funciona como una brújula: elige el rumbo, entiende a las personas y lee los datos. Te dicen qué hacer, cómo hacerlo y en qué fijarte para no engañarte.",
   open="Abrir",english="Versión en inglés",claude="Con IA en Claude",gh="Código",forw="Ideal para",ask="Responde",
-  apps="Las apps",which="¿Cuál uso?",whichsub="Muchas decisiones necesitan las dos: entender a las personas y medir lo que pasa.",
-  rows=[("Quiero entender por qué la gente hace lo que hace","rc"),("Quiero saber cuánto, cuántos y si un cambio funcionó","dc"),("Voy a entrevistar o a hacer una prueba de usabilidad","rc"),("Tengo una base de datos o un CSV y no sé por dónde empezar","dc"),("Necesito una encuesta estándar como NPS, CSAT o SUS","rc"),("Necesito una prueba A/B, un pronóstico o una segmentación","dc"),("Quiero pedirle un estudio a alguien y que salga bien planteado","both"),("Tengo que presentar hallazgos a dirección","both")],
+  apps="Las apps",which="¿Cuál uso?",whichsub="Las buenas decisiones usan las tres direcciones: el rumbo estratégico, lo que sienten las personas y lo que dicen los datos.",
+  rows=[("Quiero entender por qué la gente hace lo que hace","rc"),("Quiero saber cuánto, cuántos y si un cambio funcionó","dc"),("Voy a entrevistar o a hacer una prueba de usabilidad","rc"),("Tengo una base de datos o un CSV y no sé por dónde empezar","dc"),("Necesito una encuesta estándar como NPS, CSAT o SUS","rc"),("Necesito una prueba A/B, un pronóstico o una segmentación","dc"),("Quiero compararme con mi competencia","sc"),("Necesito saber mi participación o el tamaño de mi mercado","sc"),("Quiero un plan estratégico o probar mi modelo de negocio","sc"),("Quiero pedirle un estudio a alguien y que salga bien planteado","all"),("Tengo que presentar hallazgos a dirección","all")],
   both="Las dos",common="Lo que tienen en común",
   feats=[("Gratis","Sin cuenta, sin anuncios y sin letra chica."),("Privadas","Lo que escribes se queda en tu dispositivo."),("Instalables","En tu celular o computadora, y funcionan sin internet."),("Español e inglés","Cambia de idioma con un toque."),("Con IA en Claude","Dentro de Claude suman revisión con IA y más funciones."),("Hechas por un investigador","Con métodos, fuentes y criterios de la práctica real.")],
-  soon="Próximamente",soontxt="Más apps de la familia Compass están en camino. Si hay una herramienta que te gustaría tener, cuéntamelo.",soonbtn="Proponer una app",
+  soon="Próximamente",compass="La brújula Compass",compasssub="Cada app es un punto cardinal. Juntas te llevan de la pregunta a la acción.",southn="Próximamente",southq="¿Cómo lo hacemos realidad?",southd="Priorizar y ejecutar. En construcción: es una sorpresa.",here="Abrir",story="Toda decisión importante necesita cuatro cosas: saber hacia dónde vas, entender a las personas, leer los datos y llevarlo a la práctica. Por eso Compass es una brújula.",soontxt="El Sur de la brújula está en construcción: una app para priorizar y ejecutar lo que decidiste. Es una sorpresa. Si hay una herramienta que te gustaría tener, cuéntamelo.",soonbtn="Proponer una app",
   about="Sobre mí",abouttxt="Soy científico social (Ciencia Política y Sociología) y Data & UX Research Lead. Llevo más de 8 años convirtiendo datos cuantitativos e insights cualitativos en decisiones de producto y de negocio en seguros, fintech, salud, retail y servicios B2B. Creo estas apps para que más equipos decidan con evidencia.",
   li="LinkedIn",port="Portafolio",foot="© 2026 Carlos Gutiérrez. Todos los derechos reservados.",
   shotalt="Captura de pantalla de"),
  "en": dict(lang="en",title="Compass · Tools to decide with evidence · Carlos Gutiérrez",
-  desc="Free apps by Carlos Gutiérrez to research with people and analyze data rigorously: Research Compass and Data Compass. In English and Spanish, installable and private.",
-  nav=["Apps","Which one?","About me"],other="Español",otherhref="../",
+  desc="Free apps by Carlos Gutiérrez to decide with evidence: Strategy Compass (strategy and market), Research Compass (people) and Data Compass (data). In English and Spanish, installable and private.",
+  nav=["The compass","Apps","Which one?","About me"],other="Español",otherhref="../",
   h1="Tools to decide with evidence",
-  sub="Free apps to research with people and analyze data rigorously. They tell you what to do, how to do it and what to watch so you don't fool yourself.",
+  sub="A family of free apps that works like a compass: set the direction, understand people and read the data. They tell you what to do, how to do it and what to watch so you don't fool yourself.",
   open="Open",english="Versión en español",claude="With AI in Claude",gh="Code",forw="Ideal for",ask="Answers",
-  apps="The apps",which="Which one should I use?",whichsub="Many decisions need both: understanding people and measuring what happens.",
-  rows=[("I want to understand why people do what they do","rc"),("I want to know how much, how many and whether a change worked","dc"),("I'm going to run interviews or a usability test","rc"),("I have a database or a CSV and don't know where to start","dc"),("I need a standard survey like NPS, CSAT or SUS","rc"),("I need an A/B test, a forecast or a segmentation","dc"),("I want to ask someone for a study and frame it well","both"),("I have to present findings to leadership","both")],
+  apps="The apps",which="Which one should I use?",whichsub="Good decisions use all three directions: the strategic course, what people feel and what the data says.",
+  rows=[("I want to understand why people do what they do","rc"),("I want to know how much, how many and whether a change worked","dc"),("I'm going to run interviews or a usability test","rc"),("I have a database or a CSV and don't know where to start","dc"),("I need a standard survey like NPS, CSAT or SUS","rc"),("I need an A/B test, a forecast or a segmentation","dc"),("I want to compare myself with my competitors","sc"),("I need my market share or market size","sc"),("I want a strategic plan or to test my business model","sc"),("I want to ask someone for a study and frame it well","all"),("I have to present findings to leadership","all")],
   both="Both",common="What they have in common",
   feats=[("Free","No account, no ads and no fine print."),("Private","What you write stays on your device."),("Installable","On your phone or computer, and they work offline."),("English and Spanish","Switch language with one tap."),("With AI in Claude","Inside Claude they add AI review and more features."),("Made by a researcher","With methods, sources and criteria from real practice.")],
-  soon="Coming soon",soontxt="More apps in the Compass family are on the way. If there's a tool you'd like to have, tell me.",soonbtn="Suggest an app",
+  soon="Coming soon",compass="The Compass family",compasssub="Each app is a cardinal point. Together they take you from question to action.",southn="Coming soon",southq="How do we make it happen?",southd="Prioritize and execute. Under construction: it's a surprise.",here="Open",story="Every important decision needs four things: knowing where you're going, understanding people, reading the data and putting it into practice. That's why Compass is a compass.",soontxt="The compass's South is under construction: an app to prioritize and execute what you decided. It's a surprise. If there's a tool you'd like to have, tell me.",soonbtn="Suggest an app",
   about="About me",abouttxt="I'm a social scientist (Political Science and Sociology) and Data & UX Research Lead. For 8+ years I've turned quantitative data and qualitative insights into product and business decisions in insurance, fintech, health, retail and B2B services. I build these apps so more teams can decide with evidence.",
   li="LinkedIn",port="Portfolio",foot="© 2026 Carlos Gutiérrez. All rights reserved.",
   shotalt="Screenshot of"),
@@ -99,12 +110,13 @@ p{margin:0}a{color:inherit}
 .btn img{width:28px;height:28px;border-radius:8px}
 .btn:hover{border-color:var(--ink)}
 .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.stage{position:relative;min-height:540px}
+.stage{position:relative}
+.cn{transition:transform .2s;transform-box:fill-box;transform-origin:center}a:hover .cn,a:focus-visible .cn{transform:scale(1.06)}
 .blob{position:absolute;border-radius:50%;filter:saturate(1.1)}
 .ph{position:absolute;width:min(250px,42%);border-radius:34px;border:8px solid #0b0b10;overflow:hidden;box-shadow:0 30px 60px rgb(0 0 0/.25),0 4px 10px rgb(0 0 0/.15);background:#fff}
 .ph img{display:block;width:100%;height:auto}
 .st1{left:6%;top:30px;transform:rotate(-5deg)}.st2{right:6%;top:80px;transform:rotate(5deg)}
-@media(max-width:600px){.stage{min-height:420px}.ph{width:46%}}
+@media(max-width:600px){.ph{width:46%}}
 .band{padding:clamp(48px,7vw,96px) 0;background:var(--abg)}
 .band .w{display:grid;gap:44px;align-items:center}
 @media(min-width:960px){.band .w{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.band.r .w>.pics{order:-1}}
@@ -151,8 +163,38 @@ p{margin:0}a{color:inherit}
 .about .btn{background:transparent;color:#fff;border-color:rgb(255 255 255/.4)}.about .btn.p{background:#fff;color:#0b0b10;border-color:#fff}
 footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.dirs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.dir{display:grid;gap:6px;align-content:start;padding:22px;border-radius:24px;background:var(--abg);text-decoration:none;border:1px solid var(--line);transition:transform .15s}
+.dir:hover{transform:translateY(-2px)}.dir img{width:56px;height:56px;border-radius:15px;box-shadow:0 6px 16px rgb(0 0 0/.18);margin-bottom:6px}
+.dir .dl{font-size:13px;font-weight:700;color:var(--ab);text-transform:uppercase;letter-spacing:.06em}.dir b{font:700 22px/1.1 "Inter Tight",Inter,sans-serif}.dir .dq{color:var(--mute);font-size:16px}
+.soonc{background:transparent;border:2px dashed var(--line);--ab:var(--mute)}.soonc .qm{width:56px;height:56px;border-radius:15px;border:2.5px dashed var(--mute);display:grid;place-items:center;font:700 28px "Inter Tight",sans-serif;color:var(--mute);margin-bottom:6px}
 :focus-visible{outline:3px solid #2F5BFF;outline-offset:3px}
 '''
+
+def compass_svg(l,b,t):
+    A={a["id"]:a for a in APPS}
+    cx,cy,R=260,268,200
+    ticks="".join(f'<line x1="{cx+R*__import__("math").sin(k*3.14159/16):.1f}" y1="{cy-R*__import__("math").cos(k*3.14159/16):.1f}" x2="{cx+(R-(16 if k%8==0 else 9 if k%2==0 else 5))*__import__("math").sin(k*3.14159/16):.1f}" y2="{cy-(R-(16 if k%8==0 else 9 if k%2==0 else 5))*__import__("math").cos(k*3.14159/16):.1f}" stroke="currentColor" stroke-opacity="{.55 if k%8==0 else .25}" stroke-width="{3 if k%8==0 else 1.6}" stroke-linecap="round"/>' for k in range(32))
+    def node(x,y,app=None,dirr="",q=""):
+        if app:
+            a=A[app]
+            return f'<a href="#{app}" aria-label="{E(a["name"])}"><g class="cn"><circle cx="{x}" cy="{y}" r="58" fill="{a["b"]}" opacity=".16"/><image href="{b}{a["icon"]}" x="{x-44}" y="{y-44}" width="88" height="88" preserveAspectRatio="xMidYMid slice" style="clip-path:inset(0 round 22px)"/></g></a>'
+        return f'<g><rect x="{x-44}" y="{y-44}" width="88" height="88" rx="22" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="3" stroke-dasharray="9 8"/><text x="{x}" y="{y+14}" text-anchor="middle" font-size="42" font-weight="700" fill="currentColor" fill-opacity=".5" font-family="Inter Tight,Inter,sans-serif">?</text></g>'
+    lab=lambda x,y,txt,anchor="middle",fs=20:f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{fs}" font-weight="700" fill="currentColor" fill-opacity=".75" font-family="Inter,sans-serif">{E(txt)}</text>'
+    return f'''<svg viewBox="10 2 500 566" width="100%" role="img" aria-label="{E(t["compass"])}" style="max-width:540px;display:block;margin:0 auto;color:var(--ink)">
+<defs><radialGradient id="cf" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="light-dark(#ffffff,#1d1d22)"/><stop offset="1" stop-color="light-dark(#f1f1f4,#0f0f12)"/></radialGradient>
+<linearGradient id="nd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A80"/><stop offset="1" stop-color="#C1121F"/></linearGradient></defs>
+<ellipse cx="{cx}" cy="{cy+R+30}" rx="190" ry="12" fill="#000" opacity=".12"/>
+<circle cx="{cx}" cy="{cy+8}" r="{R+18}" fill="light-dark(#d9d9df,#050507)"/>
+<circle cx="{cx}" cy="{cy}" r="{R+18}" fill="light-dark(#0b0b10,#26262c)"/>
+<circle cx="{cx}" cy="{cy}" r="{R+6}" fill="url(#cf)"/>
+<g style="color:var(--ink)">{ticks}</g>
+<circle cx="{cx}" cy="{cy}" r="120" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="2" stroke-dasharray="3 8"/>
+<path d="M{cx} {cy-112}L{cx+16} {cy}L{cx} {cy+8}L{cx-16} {cy}Z" fill="url(#nd)"/><path d="M{cx} {cy+112}L{cx+16} {cy}L{cx} {cy-8}L{cx-16} {cy}Z" fill="currentColor" fill-opacity=".25"/>
+<circle cx="{cx}" cy="{cy}" r="13" fill="#FFC629" stroke="light-dark(#0b0b10,#f4f4f6)" stroke-width="3"/>
+{node(cx,cy-138,"sc")}{node(cx+130,cy,"rc")}{node(cx-130,cy,"dc")}{node(cx,cy+138)}
+{lab(cx,cy-R-30,A["sc"]["dir"][l]+" · Strategy")}{lab(cx+130,cy+76,A["rc"]["dir"][l]+" · Research","middle",15.5)}{lab(cx-130,cy+76,A["dc"]["dir"][l]+" · Data","middle",15.5)}{lab(cx,cy+R+58,("Sur · " if l=="es" else "South · ")+t["southn"])}
+</svg>'''
 
 def page(l):
     t=T[l];b="" if l=="es" else "../"
@@ -173,10 +215,9 @@ def page(l):
 <div class="pics" aria-hidden="true"><div class="blob" style="width:70%;aspect-ratio:1;left:15%;top:60px;background:radial-gradient(circle at 30% 30%,{a["a"]},{a["b"]});opacity:.9"></div><div class="ph a1"><img src="{s1}" alt="" width="585" height="1266"></div><div class="ph a2"><img src="{s2}" alt="" width="585" height="1266"></div></div>
 </div></section>'''
     col={a["id"]:a["b"] for a in APPS}
-    rows="".join(f'<tr><td>{E(q)}</td>'+"".join(f'<td class="c">{"<span class=dot style=background:"+col[a["id"]]+">"+CHECK+"</span>" if w in (a["id"],"both") else "<span class=\"dot no\" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span>"}</td>' for a in APPS)+'</tr>' for q,w in t["rows"])
+    rows="".join(f'<tr><td>{E(q)}</td>'+"".join(f'<td class="c">{"<span class=dot style=background:"+col[a["id"]]+">"+CHECK+"</span>" if w in (a["id"],"both","all") else "<span class=\"dot no\" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span>"}</td>' for a in APPS)+'</tr>' for q,w in t["rows"])
     head="".join(f'<th class="c"><a href="#{a["id"]}" style="text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:6px"><img src="{b}{a["icon"]}" alt="" width="36" height="36" style="border-radius:10px">{E(a["name"])}</a></th>' for a in APPS)
     feats="".join(f'<div class="feat"><span class="fi">{ic(FI[i])}</span><h3>{E(n)}</h3><p>{E(d)}</p></div>' for i,(n,d) in enumerate(t["feats"]))
-    shots=[b+x for x in (APPS[0]["shots"][l][0],APPS[1]["shots"][l][0])]
     ld={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"SoftwareApplication","position":i+1,"name":a["name"],"url":a["web"] if l=="es" else a["en"],"applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Carlos Gutiérrez","url":LI}} for i,a in enumerate(APPS)]}
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
@@ -202,16 +243,18 @@ def page(l):
 </head>
 <body>
 <header class="top"><div class="w"><a class="brand" href="#top" aria-label="Compass">{MARK} Compass</a>
-<nav class="nav" aria-label="{'Secciones' if l=='es' else 'Sections'}"><a href="#apps">{E(t["nav"][0])}</a><a href="#cual">{E(t["nav"][1])}</a><a href="#sobre">{E(t["nav"][2])}</a></nav>
+<nav class="nav" aria-label="{'Secciones' if l=='es' else 'Sections'}"><a href="#brujula">{E(t["nav"][0])}</a><a href="#apps">{E(t["nav"][1])}</a><a href="#cual">{E(t["nav"][2])}</a><a href="#sobre">{E(t["nav"][3])}</a></nav>
 <a class="lang" href="{t["otherhref"]}" hreflang="{'en' if l=='es' else 'es'}" lang="{'en' if l=='es' else 'es'}">{GLOBE}{t["other"]}</a></div></header>
 <main id="top">
 <section class="hero"><div class="w"><div>
-<p class="kick"><i style="background:#FFC629"></i><i style="background:#22D3EE"></i>Carlos Gutiérrez · Data & UX Research</p>
+<p class="kick"><i style="background:#E5383B"></i><i style="background:#FFC629"></i><i style="background:#22D3EE"></i>Carlos Gutiérrez · Data & UX Research</p>
 <h1>{E(t["h1"])}</h1><p class="sub">{E(t["sub"])}</p>
 <div class="ctas">{"".join(f'<a class="btn" href="#{a["id"]}"><img src="{b}{a["icon"]}" alt="" width="28" height="28">{E(a["name"])}</a>' for a in APPS)}</div></div>
-<div class="stage" aria-hidden="true"><div class="blob" style="width:56%;aspect-ratio:1;left:2%;top:120px;background:radial-gradient(circle at 30% 30%,#FFC629,#7429D6)"></div><div class="blob" style="width:56%;aspect-ratio:1;right:2%;top:20px;background:radial-gradient(circle at 30% 30%,#22D3EE,#2F5BFF)"></div>
-<div class="ph st1"><img src="{shots[0]}" alt="" width="585" height="1266"></div><div class="ph st2"><img src="{shots[1]}" alt="" width="585" height="1266"></div></div>
+<div class="stage">{compass_svg(l,b,t)}</div>
 </div></section>
+
+<section class="sec" id="brujula" style="padding-top:clamp(20px,3vw,40px)"><div class="w"><div class="hd"><h2>{E(t["compass"])}</h2><p>{E(t["story"])}</p></div>
+<div class="dirs">{"".join(f'<a class="dir" href="#{a["id"]}" style="--ab:{a["b"]};--abg:light-dark({a["bg"]},{a["bgd"]})"><img src="{b}{a["icon"]}" alt="" width="56" height="56"><span class="dl">{E(a["dir"][l])}</span><b>{E(a["name"])}</b><span class="dq">{E(a["q"][l])}</span></a>' for a in sorted(APPS,key=lambda z:["sc","rc","dc"].index(z["id"])))}<div class="dir soonc"><span class="qm">?</span><span class="dl">{"Sur" if l=="es" else "South"} · {E(t["southn"])}</span><b>{E(t["southq"])}</b><span class="dq">{E(t["southd"])}</span></div></div></div></section>
 <div id="apps"></div>
 {bands}
 <section class="sec" id="cual"><div class="w"><div class="hd"><h2>{E(t["which"])}</h2><p>{E(t["whichsub"])}</p></div>
