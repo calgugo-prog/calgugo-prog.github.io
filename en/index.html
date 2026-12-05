@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compass · Tools to decide with evidence · Carlos Gutiérrez</title>
+<meta name="description" content="Free apps by Carlos Gutiérrez to research with people and analyze data rigorously: Research Compass and Data Compass. In English and Spanish, installable and private.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="canonical" href="https://calgugo-prog.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://calgugo-prog.github.io/"><link rel="alternate" hreflang="en" href="https://calgugo-prog.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://calgugo-prog.github.io/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="author" content="Carlos Gutiérrez">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Compass">
+<meta property="og:title" content="Compass · Tools to decide with evidence · Carlos Gutiérrez"><meta property="og:description" content="Free apps by Carlos Gutiérrez to research with people and analyze data rigorously: Research Compass and Data Compass. In English and Spanish, installable and private.">
+<meta property="og:url" content="https://calgugo-prog.github.io/en/"><meta property="og:image" content="https://calgugo-prog.github.io/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://calgugo-prog.github.io/og-en.png">
+<meta name="theme-color" content="#0b0b10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "SoftwareApplication", "position": 1, "name": "Research Compass", "url": "https://calgugo-prog.github.io/research-compass/en/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Carlos Gutiérrez", "url": "https://www.linkedin.com/in/calgugo/"}}, {"@type": "SoftwareApplication", "position": 2, "name": "Data Compass", "url": "https://calgugo-prog.github.io/data-compass/en/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Carlos Gutiérrez", "url": "https://www.linkedin.com/in/calgugo/"}}]}</script>
+<style>
+/* VOICE confident, warm, plain: a researcher showing his own tools
+   IDEA a small studio shelf where each instrument keeps its own colors
+   PICTURE the two apps as real phones, tilted over their color fields
+   COLOUR white or near-black ground; each app brings its pair (sun+violet, cyan+cobalt)
+   TYPE Inter Tight 700 display + Inter text; LAYOUT hero, one full band per app, compare table, shared virtues, about */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0c);--ink:light-dark(#0b0b10,#f4f4f6);--mute:light-dark(#5c5c66,#a4a4ae);--surf:light-dark(#f4f4f6,#16161a);--line:light-dark(#e6e6ea,#26262c);--card:light-dark(#ffffff,#111114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,72px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px}
+p{margin:0}a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Inter Tight",Inter,sans-serif;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+.nav{display:flex;gap:4px}.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--mute)}.nav a:hover{background:var(--surf);color:var(--ink)}
+.lang{font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:720px){.nav{display:none}}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(30px,5vw,60px)}
+.hero .w{display:grid;gap:40px;align-items:center}
+@media(min-width:960px){.hero .w{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.kick{font-weight:600;color:var(--mute);font-size:15px;margin-bottom:16px;display:flex;gap:8px;align-items:center}
+.kick i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sub{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:56ch;margin-top:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);background:var(--card);font-size:16px;white-space:nowrap}
+.btn img{width:28px;height:28px;border-radius:8px}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{position:relative;min-height:540px}
+.blob{position:absolute;border-radius:50%;filter:saturate(1.1)}
+.ph{position:absolute;width:min(250px,42%);border-radius:34px;border:8px solid #0b0b10;overflow:hidden;box-shadow:0 30px 60px rgb(0 0 0/.25),0 4px 10px rgb(0 0 0/.15);background:#fff}
+.ph img{display:block;width:100%;height:auto}
+.st1{left:6%;top:30px;transform:rotate(-5deg)}.st2{right:6%;top:80px;transform:rotate(5deg)}
+@media(max-width:600px){.stage{min-height:420px}.ph{width:46%}}
+.band{padding:clamp(48px,7vw,96px) 0;background:var(--abg)}
+.band .w{display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.band .w{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.band.r .w>.pics{order:-1}}
+.ah{display:flex;align-items:center;gap:16px;margin-bottom:18px}.ah img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 20px rgb(0 0 0/.18)}
+.ah span{display:block;color:var(--aink);font-weight:700;font-size:15px}
+.band h2{font-size:clamp(32px,4.4vw,50px)}
+.lead{font-size:19px;margin-top:16px;max-width:60ch}
+.q{display:inline-block;margin-top:18px;font-weight:700;color:var(--aink);background:var(--card);border-radius:14px;padding:10px 14px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{background:var(--card);border-radius:18px;padding:14px 16px;border:1px solid var(--line)}
+.stats b{display:block;font:700 34px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--aink)}
+.stats span{font-size:14px;color:var(--mute)}
+.str{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px 22px}
+@media(min-width:700px){.str{grid-template-columns:1fr 1fr}}
+.str li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45}
+.str li svg{flex:none;color:#fff;background:var(--ab);border-radius:50%;padding:3px;width:22px;height:22px;margin-top:1px}
+.for{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;align-items:center}.for b{font-size:14px;margin-right:4px}
+.for span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.links .p{background:var(--ab);border-color:var(--ab);color:#fff}
+.pics{position:relative;min-height:520px}
+.pics .ph{width:min(240px,48%)}.pics .a1{left:2%;top:10px;transform:rotate(-4deg)}.pics .a2{right:2%;top:70px;transform:rotate(4deg)}
+@media(max-width:600px){.pics{min-height:400px}}
+.sec{padding:clamp(56px,7vw,100px) 0}
+.sec .hd{max-width:720px;margin-bottom:30px}.sec .hd p{color:var(--mute);font-size:19px;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl thead th{font-size:14px;color:var(--mute);font-weight:600}
+.tbl td.c{text-align:center;width:130px}
+.dot{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff}
+.dot.no{background:none;color:var(--mute)}
+@media(max-width:600px){.tbl td.c{width:72px}.tbl{font-size:15px}.tbl th,.tbl td{padding:12px 6px}}
+.feats{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.feat{background:var(--surf);border-radius:22px;padding:22px;display:grid;gap:8px;align-content:start}
+.feat .fi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.feat h3{font-size:20px}.feat p{color:var(--mute);font-size:16px}
+.soon{margin-top:22px;border:2px dashed var(--line);border-radius:24px;padding:26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.soon div{flex:1;min-width:240px}.soon h3{margin-bottom:6px}.soon p{color:var(--mute)}
+.about{display:grid;gap:28px;align-items:center;background:#0b0b10;color:#f4f4f6;border-radius:32px;padding:clamp(26px,4vw,48px)}
+@media(min-width:800px){.about{grid-template-columns:auto 1fr}}
+.about img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid #FFC629;outline:4px solid #22D3EE}
+.about p{font-size:18px;opacity:.85;margin-top:12px;max-width:70ch}
+.about .btn{background:transparent;color:#fff;border-color:rgb(255 255 255/.4)}.about .btn.p{background:#fff;color:#0b0b10;border-color:#fff}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+:focus-visible{outline:3px solid #2F5BFF;outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="#top" aria-label="Compass"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><rect width="48" height="48" rx="12" fill="currentColor"/><circle cx="24" cy="24" r="13" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="M30.5 17.5l-4 9-9 4 4-9z" fill="var(--bg)"/><circle cx="34" cy="14" r="4" fill="#FFC629"/><circle cx="14" cy="34" r="4" fill="#22D3EE"/></svg> Compass</a>
+<nav class="nav" aria-label="Sections"><a href="#apps">Apps</a><a href="#cual">Which one?</a><a href="#sobre">About me</a></nav>
+<a class="lang" href="../" hreflang="es" lang="es">ES</a></div></header>
+<main id="top">
+<section class="hero"><div class="w"><div>
+<p class="kick"><i style="background:#FFC629"></i><i style="background:#22D3EE"></i>Carlos Gutiérrez · Data & UX Research</p>
+<h1>Tools to decide with evidence</h1><p class="sub">Free apps to research with people and analyze data rigorously. They tell you what to do, how to do it and what to watch so you don&#x27;t fool yourself.</p>
+<div class="ctas"><a class="btn" href="#rc"><img src="../img/rc-icon.png" alt="" width="28" height="28">Research Compass</a><a class="btn" href="#dc"><img src="../img/dc-icon.png" alt="" width="28" height="28">Data Compass</a></div></div>
+<div class="stage" aria-hidden="true"><div class="blob" style="width:56%;aspect-ratio:1;left:2%;top:120px;background:radial-gradient(circle at 30% 30%,#FFC629,#7429D6)"></div><div class="blob" style="width:56%;aspect-ratio:1;right:2%;top:20px;background:radial-gradient(circle at 30% 30%,#22D3EE,#2F5BFF)"></div>
+<div class="ph st1"><img src="../img/rc-home-en.webp" alt="" width="585" height="1266"></div><div class="ph st2"><img src="../img/dc-home-en.webp" alt="" width="585" height="1266"></div></div>
+</div></section>
+<div id="apps"></div>
+<section class="band" id="rc" style="--abg:light-dark(#FFF6D6,#241C05);--ab:#7429D6;--aink:light-dark(#5B1FB3,#C9B5FF)">
+<div class="w"><div>
+<div class="ah"><img src="../img/rc-icon.png" alt="" width="64" height="64"><div><span>Your UX research guide, from idea to insight</span><h2>Research Compass</h2></div></div>
+<p class="lead">Pick your product&#x27;s stage, answer 3 questions and get qualitative and quantitative methods with step-by-step guides. To understand the people who use your product and decide with evidence.</p>
+<p class="q">Answers: What do people need, and why?</p>
+<div class="stats"><div><b>37</b><span>qual and quant methods</span></div><div><b>9</b><span>standard surveys</span></div><div><b>36</b><span>theories</span></div><div><b>31</b><span>tools</span></div></div>
+<ul class="str"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Recommends methods by product stage: before, during or after</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Brief by role, sample and cost calculators, and recruiting with a schedule</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Quick polls and standard surveys: NPS, CSAT, CES, SUS and more</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Analyzes transcripts and turns findings into insights</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Checks for leading questions and rates issue severity</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>A path for leaders: share your challenge and get a proposal in 24 hours</span></li></ul>
+<div class="for"><b>Ideal for:</b><span>UX researchers</span><span>Designers</span><span>Product managers</span><span>Leaders and founders</span><span>Students</span></div>
+<div class="links"><a class="btn p" href="https://calgugo-prog.github.io/research-compass/en/">Open Research Compass <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="https://calgugo-prog.github.io/research-compass/" hreflang="es">Versión en español</a><a class="btn" href="https://claude.ai/artifact/SqYhK6Fuv1dQ2QQZJDeoJt">With AI in Claude</a><a class="btn" href="https://github.com/calgugo-prog/research-compass">Code</a></div>
+</div>
+<div class="pics" aria-hidden="true"><div class="blob" style="width:70%;aspect-ratio:1;left:15%;top:60px;background:radial-gradient(circle at 30% 30%,#FFC629,#7429D6);opacity:.9"></div><div class="ph a1"><img src="../img/rc-home-en.webp" alt="" width="585" height="1266"></div><div class="ph a2"><img src="../img/rc-research-en.webp" alt="" width="585" height="1266"></div></div>
+</div></section><section class="band r" id="dc" style="--abg:light-dark(#EAF0FF,#0B1633);--ab:#2F5BFF;--aink:light-dark(#1D3FD6,#A9BEFF)">
+<div class="w"><div>
+<div class="ah"><img src="../img/dc-icon.png" alt="" width="64" height="64"><div><span>Your data analysis guide, from question to decision</span><h2>Data Compass</h2></div></div>
+<p class="lead">Choose what you want to achieve and what data you have, and get the right method with its assumptions, step by step and the biases to watch. To analyze, request and present data analysis without fooling yourself.</p>
+<p class="q">Answers: What do the numbers say, and what do we do about it?</p>
+<div class="stats"><div><b>36</b><span>analysis methods</span></div><div><b>44</b><span>biases and traps</span></div><div><b>8</b><span>calculators</span></div><div><b>35</b><span>theories and frameworks</span></div></div>
+<ul class="str"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Recommends the method by your goal, your data and the time you have</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>An 8-phase route with checklists and downloadable templates</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Calculators for sample size, A/B tests, correlation, NPS and more</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Profiles your CSV: missing values, duplicates, outliers and alerts, without uploading it</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Checks your conclusion against 44 biases and teaches you to present results</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>A path for leaders: build your request and get a proposal in 5 hours</span></li></ul>
+<div class="for"><b>Ideal for:</b><span>Data analysts</span><span>Product managers</span><span>Marketing and business</span><span>Leaders and founders</span><span>Students</span></div>
+<div class="links"><a class="btn p" href="https://calgugo-prog.github.io/data-compass/en/">Open Data Compass <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="https://calgugo-prog.github.io/data-compass/" hreflang="es">Versión en español</a><a class="btn" href="https://claude.ai/artifact/9E2j2PDQpx9BPHyGkFWDRh">With AI in Claude</a><a class="btn" href="https://github.com/calgugo-prog/data-compass">Code</a></div>
+</div>
+<div class="pics" aria-hidden="true"><div class="blob" style="width:70%;aspect-ratio:1;left:15%;top:60px;background:radial-gradient(circle at 30% 30%,#22D3EE,#2F5BFF);opacity:.9"></div><div class="ph a1"><img src="../img/dc-home-en.webp" alt="" width="585" height="1266"></div><div class="ph a2"><img src="../img/dc-graf-en.webp" alt="" width="585" height="1266"></div></div>
+</div></section>
+<section class="sec" id="cual"><div class="w"><div class="hd"><h2>Which one should I use?</h2><p>Many decisions need both: understanding people and measuring what happens.</p></div>
+<div style="overflow-x:auto;position:relative"><table class="tbl"><thead><tr><th><span style="position:absolute;left:-9999px">Need</span></th><th class="c"><a href="#rc" style="text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:6px"><img src="../img/rc-icon.png" alt="" width="36" height="36" style="border-radius:10px">Research Compass</a></th><th class="c"><a href="#dc" style="text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:6px"><img src="../img/dc-icon.png" alt="" width="36" height="36" style="border-radius:10px">Data Compass</a></th></tr></thead><tbody><tr><td>I want to understand why people do what they do</td><td class="c"><span class=dot style=background:#7429D6><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td><td class="c"><span class="dot no" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span></td></tr><tr><td>I want to know how much, how many and whether a change worked</td><td class="c"><span class="dot no" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span></td><td class="c"><span class=dot style=background:#2F5BFF><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td></tr><tr><td>I&#x27;m going to run interviews or a usability test</td><td class="c"><span class=dot style=background:#7429D6><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td><td class="c"><span class="dot no" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span></td></tr><tr><td>I have a database or a CSV and don&#x27;t know where to start</td><td class="c"><span class="dot no" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span></td><td class="c"><span class=dot style=background:#2F5BFF><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td></tr><tr><td>I need a standard survey like NPS, CSAT or SUS</td><td class="c"><span class=dot style=background:#7429D6><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td><td class="c"><span class="dot no" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span></td></tr><tr><td>I need an A/B test, a forecast or a segmentation</td><td class="c"><span class="dot no" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span></td><td class="c"><span class=dot style=background:#2F5BFF><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td></tr><tr><td>I want to ask someone for a study and frame it well</td><td class="c"><span class=dot style=background:#7429D6><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td><td class="c"><span class=dot style=background:#2F5BFF><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td></tr><tr><td>I have to present findings to leadership</td><td class="c"><span class=dot style=background:#7429D6><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td><td class="c"><span class=dot style=background:#2F5BFF><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></td></tr></tbody></table></div></div></section>
+<section class="sec" style="background:var(--surf);padding-top:clamp(48px,6vw,80px)"><div class="w"><div class="hd"><h2>What they have in common</h2></div><div class="feats"><div class="feat" style="background:var(--card)"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><h3>Free</h3><p>No account, no ads and no fine print.</p></div><div class="feat" style="background:var(--card)"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Private</h3><p>What you write stays on your device.</p></div><div class="feat" style="background:var(--card)"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Installable</h3><p>On your phone or computer, and they work offline.</p></div><div class="feat" style="background:var(--card)"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M5 9c1.5 3 4 5 7 6M11 5c-1 4-3 7-6 9M13 21l4-10 4 10M14.5 18h5"/></svg></span><h3>English and Spanish</h3><p>Switch language with one tap.</p></div><div class="feat" style="background:var(--card)"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><h3>With AI in Claude</h3><p>Inside Claude they add AI review and more features.</p></div><div class="feat" style="background:var(--card)"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Made by a researcher</h3><p>With methods, sources and criteria from real practice.</p></div></div>
+<div class="soon"><div><h3>Coming soon</h3><p>More apps in the Compass family are on the way. If there&#x27;s a tool you&#x27;d like to have, tell me.</p></div><a class="btn p" href="https://www.linkedin.com/in/calgugo/">Suggest an app <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+<section class="sec" id="sobre"><div class="w"><div class="about"><img src="../img/carlos.jpg" alt="Carlos Gutiérrez" width="140" height="140"><div><h2>About me</h2><p>I&#x27;m a social scientist (Political Science and Sociology) and Data &amp; UX Research Lead. For 8+ years I&#x27;ve turned quantitative data and qualitative insights into product and business decisions in insurance, fintech, health, retail and B2B services. I build these apps so more teams can decide with evidence.</p><div class="links"><a class="btn p" href="https://www.linkedin.com/in/calgugo/">LinkedIn</a><a class="btn" href="https://www.notion.so/42962184f80281bf9b10ff6417ad637f">Portfolio</a></div></div></div></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Carlos Gutiérrez. All rights reserved.</span><span><a href="https://calgugo-prog.github.io/research-compass/en/">Research Compass</a> · <a href="https://calgugo-prog.github.io/data-compass/en/">Data Compass</a></span></div></footer>
+</body></html>

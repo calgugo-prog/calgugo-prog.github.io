@@ -1,0 +1,228 @@
+# Genera la página que presenta las apps Compass (ES en / y EN en /en/).
+# Para agregar una app nueva: añade un elemento a APPS con sus textos, colores, enlaces e imágenes.
+import html, json, os
+U = "https://calgugo-prog.github.io/"
+E = html.escape
+
+APPS = [
+ {"id":"rc","name":"Research Compass","icon":"img/rc-icon.png","a":"#FFC629","b":"#7429D6","bg":"#FFF6D6","bgd":"#241C05","ink":"#5B1FB3","inkd":"#C9B5FF",
+  "web":U+"research-compass/","en":U+"research-compass/en/","claude":"https://claude.ai/artifact/SqYhK6Fuv1dQ2QQZJDeoJt","gh":"https://github.com/calgugo-prog/research-compass",
+  "shots":{"es":["img/rc-home-es.webp","img/rc-research-es.webp"],"en":["img/rc-home-en.webp","img/rc-research-en.webp"]},
+  "tag":{"es":"Tu guía de UX research, de la idea al insight","en":"Your UX research guide, from idea to insight"},
+  "desc":{"es":"Elige la etapa de tu producto, responde 3 preguntas y recibe métodos cualitativos y cuantitativos con su paso a paso. Para entender a las personas que usan tu producto y decidir con evidencia.",
+          "en":"Pick your product's stage, answer 3 questions and get qualitative and quantitative methods with step-by-step guides. To understand the people who use your product and decide with evidence."},
+  "stats":[("37",{"es":"métodos cuali y cuanti","en":"qual and quant methods"}),("9",{"es":"encuestas estándar","en":"standard surveys"}),("36",{"es":"teorías","en":"theories"}),("31",{"es":"herramientas","en":"tools"})],
+  "str":{"es":["Recomienda métodos según la etapa del producto: antes, durante o después","Brief por rol, calculadora de muestra y costos, y reclutamiento con agenda","Sondeos rápidos y encuestas estándar: NPS, CSAT, CES, SUS y más","Analiza transcripciones y convierte hallazgos en insights","Revisa preguntas sesgadas y califica la severidad de problemas","Ruta para líderes: cuenta tu reto y pide una propuesta en 24 horas"],
+         "en":["Recommends methods by product stage: before, during or after","Brief by role, sample and cost calculators, and recruiting with a schedule","Quick polls and standard surveys: NPS, CSAT, CES, SUS and more","Analyzes transcripts and turns findings into insights","Checks for leading questions and rates issue severity","A path for leaders: share your challenge and get a proposal in 24 hours"]},
+  "for":{"es":["UX researchers","Diseño","Product managers","Líderes y emprendedores","Estudiantes"],"en":["UX researchers","Designers","Product managers","Leaders and founders","Students"]},
+  "q":{"es":"¿Qué necesitan las personas y por qué?","en":"What do people need, and why?"}},
+ {"id":"dc","name":"Data Compass","icon":"img/dc-icon.png","a":"#22D3EE","b":"#2F5BFF","bg":"#EAF0FF","bgd":"#0B1633","ink":"#1D3FD6","inkd":"#A9BEFF",
+  "web":U+"data-compass/","en":U+"data-compass/en/","claude":"https://claude.ai/artifact/9E2j2PDQpx9BPHyGkFWDRh","gh":"https://github.com/calgugo-prog/data-compass",
+  "shots":{"es":["img/dc-home-es.webp","img/dc-graf-es.webp"],"en":["img/dc-home-en.webp","img/dc-graf-en.webp"]},
+  "tag":{"es":"Tu guía de análisis de datos, de la pregunta a la decisión","en":"Your data analysis guide, from question to decision"},
+  "desc":{"es":"Elige qué quieres lograr y qué datos tienes, y recibe el método correcto con sus supuestos, su paso a paso y los sesgos a vigilar. Para analizar, pedir y presentar análisis de datos sin engañarte.",
+          "en":"Choose what you want to achieve and what data you have, and get the right method with its assumptions, step by step and the biases to watch. To analyze, request and present data analysis without fooling yourself."},
+  "stats":[("36",{"es":"métodos de análisis","en":"analysis methods"}),("44",{"es":"sesgos y trampas","en":"biases and traps"}),("8",{"es":"calculadoras","en":"calculators"}),("35",{"es":"teorías y marcos","en":"theories and frameworks"})],
+  "str":{"es":["Recomienda el método según tu objetivo, tus datos y el tiempo que tienes","Ruta de 8 fases con listas de verificación y plantillas descargables","Calculadoras de muestra, pruebas A/B, correlación, NPS y más","Perfila tu CSV: faltantes, duplicados, atípicos y alertas, sin subirlo","Revisa tu conclusión contra 44 sesgos y aprende a presentar resultados","Ruta para líderes: arma tu solicitud y recibe una propuesta en 5 horas"],
+         "en":["Recommends the method by your goal, your data and the time you have","An 8-phase route with checklists and downloadable templates","Calculators for sample size, A/B tests, correlation, NPS and more","Profiles your CSV: missing values, duplicates, outliers and alerts, without uploading it","Checks your conclusion against 44 biases and teaches you to present results","A path for leaders: build your request and get a proposal in 5 hours"]},
+  "for":{"es":["Analistas de datos","Product managers","Marketing y negocio","Líderes y emprendedores","Estudiantes"],"en":["Data analysts","Product managers","Marketing and business","Leaders and founders","Students"]},
+  "q":{"es":"¿Qué dicen los números y qué hacemos con ellos?","en":"What do the numbers say, and what do we do about it?"}},
+]
+
+T = {
+ "es": dict(lang="es",title="Compass · Herramientas para decidir con evidencia · Carlos Gutiérrez",
+  desc="Apps gratuitas de Carlos Gutiérrez para investigar con personas y analizar datos con rigor: Research Compass y Data Compass. En español e inglés, instalables y privadas.",
+  nav=["Apps","¿Cuál uso?","Sobre mí"],other="EN",otherhref="en/",
+  h1="Herramientas para decidir con evidencia",
+  sub="Apps gratuitas para investigar con personas y analizar datos con rigor. Te dicen qué hacer, cómo hacerlo y en qué fijarte para no engañarte.",
+  open="Abrir",english="Versión en inglés",claude="Con IA en Claude",gh="Código",forw="Ideal para",ask="Responde",
+  apps="Las apps",which="¿Cuál uso?",whichsub="Muchas decisiones necesitan las dos: entender a las personas y medir lo que pasa.",
+  rows=[("Quiero entender por qué la gente hace lo que hace","rc"),("Quiero saber cuánto, cuántos y si un cambio funcionó","dc"),("Voy a entrevistar o a hacer una prueba de usabilidad","rc"),("Tengo una base de datos o un CSV y no sé por dónde empezar","dc"),("Necesito una encuesta estándar como NPS, CSAT o SUS","rc"),("Necesito una prueba A/B, un pronóstico o una segmentación","dc"),("Quiero pedirle un estudio a alguien y que salga bien planteado","both"),("Tengo que presentar hallazgos a dirección","both")],
+  both="Las dos",common="Lo que tienen en común",
+  feats=[("Gratis","Sin cuenta, sin anuncios y sin letra chica."),("Privadas","Lo que escribes se queda en tu dispositivo."),("Instalables","En tu celular o computadora, y funcionan sin internet."),("Español e inglés","Cambia de idioma con un toque."),("Con IA en Claude","Dentro de Claude suman revisión con IA y más funciones."),("Hechas por un investigador","Con métodos, fuentes y criterios de la práctica real.")],
+  soon="Próximamente",soontxt="Más apps de la familia Compass están en camino. Si hay una herramienta que te gustaría tener, cuéntamelo.",soonbtn="Proponer una app",
+  about="Sobre mí",abouttxt="Soy científico social (Ciencia Política y Sociología) y Data & UX Research Lead. Llevo más de 8 años convirtiendo datos cuantitativos e insights cualitativos en decisiones de producto y de negocio en seguros, fintech, salud, retail y servicios B2B. Creo estas apps para que más equipos decidan con evidencia.",
+  li="LinkedIn",port="Portafolio",foot="© 2026 Carlos Gutiérrez. Todos los derechos reservados.",
+  shotalt="Captura de pantalla de"),
+ "en": dict(lang="en",title="Compass · Tools to decide with evidence · Carlos Gutiérrez",
+  desc="Free apps by Carlos Gutiérrez to research with people and analyze data rigorously: Research Compass and Data Compass. In English and Spanish, installable and private.",
+  nav=["Apps","Which one?","About me"],other="ES",otherhref="../",
+  h1="Tools to decide with evidence",
+  sub="Free apps to research with people and analyze data rigorously. They tell you what to do, how to do it and what to watch so you don't fool yourself.",
+  open="Open",english="Versión en español",claude="With AI in Claude",gh="Code",forw="Ideal for",ask="Answers",
+  apps="The apps",which="Which one should I use?",whichsub="Many decisions need both: understanding people and measuring what happens.",
+  rows=[("I want to understand why people do what they do","rc"),("I want to know how much, how many and whether a change worked","dc"),("I'm going to run interviews or a usability test","rc"),("I have a database or a CSV and don't know where to start","dc"),("I need a standard survey like NPS, CSAT or SUS","rc"),("I need an A/B test, a forecast or a segmentation","dc"),("I want to ask someone for a study and frame it well","both"),("I have to present findings to leadership","both")],
+  both="Both",common="What they have in common",
+  feats=[("Free","No account, no ads and no fine print."),("Private","What you write stays on your device."),("Installable","On your phone or computer, and they work offline."),("English and Spanish","Switch language with one tap."),("With AI in Claude","Inside Claude they add AI review and more features."),("Made by a researcher","With methods, sources and criteria from real practice.")],
+  soon="Coming soon",soontxt="More apps in the Compass family are on the way. If there's a tool you'd like to have, tell me.",soonbtn="Suggest an app",
+  about="About me",abouttxt="I'm a social scientist (Political Science and Sociology) and Data & UX Research Lead. For 8+ years I've turned quantitative data and qualitative insights into product and business decisions in insurance, fintech, health, retail and B2B services. I build these apps so more teams can decide with evidence.",
+  li="LinkedIn",port="Portfolio",foot="© 2026 Carlos Gutiérrez. All rights reserved.",
+  shotalt="Screenshot of"),
+}
+LI="https://www.linkedin.com/in/calgugo/";PORT="https://www.notion.so/42962184f80281bf9b10ff6417ad637f"
+CHECK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>'
+ARROW='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+MARK='<svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><rect width="48" height="48" rx="12" fill="currentColor"/><circle cx="24" cy="24" r="13" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="M30.5 17.5l-4 9-9 4 4-9z" fill="var(--bg)"/><circle cx="34" cy="14" r="4" fill="#FFC629"/><circle cx="14" cy="34" r="4" fill="#22D3EE"/></svg>'
+FI=['<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>','<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>','<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>','<path d="M4 5h8M8 3v2M5 9c1.5 3 4 5 7 6M11 5c-1 4-3 7-6 9M13 21l4-10 4 10M14.5 18h5"/>','<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']
+ic=lambda p:f'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+
+CSS = r'''
+/* VOICE confident, warm, plain: a researcher showing his own tools
+   IDEA a small studio shelf where each instrument keeps its own colors
+   PICTURE the two apps as real phones, tilted over their color fields
+   COLOUR white or near-black ground; each app brings its pair (sun+violet, cyan+cobalt)
+   TYPE Inter Tight 700 display + Inter text; LAYOUT hero, one full band per app, compare table, shared virtues, about */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0c);--ink:light-dark(#0b0b10,#f4f4f6);--mute:light-dark(#5c5c66,#a4a4ae);--surf:light-dark(#f4f4f6,#16161a);--line:light-dark(#e6e6ea,#26262c);--card:light-dark(#ffffff,#111114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,72px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px}
+p{margin:0}a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Inter Tight",Inter,sans-serif;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+.nav{display:flex;gap:4px}.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--mute)}.nav a:hover{background:var(--surf);color:var(--ink)}
+.lang{font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:720px){.nav{display:none}}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(30px,5vw,60px)}
+.hero .w{display:grid;gap:40px;align-items:center}
+@media(min-width:960px){.hero .w{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.kick{font-weight:600;color:var(--mute);font-size:15px;margin-bottom:16px;display:flex;gap:8px;align-items:center}
+.kick i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sub{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:56ch;margin-top:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);background:var(--card);font-size:16px;white-space:nowrap}
+.btn img{width:28px;height:28px;border-radius:8px}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{position:relative;min-height:540px}
+.blob{position:absolute;border-radius:50%;filter:saturate(1.1)}
+.ph{position:absolute;width:min(250px,42%);border-radius:34px;border:8px solid #0b0b10;overflow:hidden;box-shadow:0 30px 60px rgb(0 0 0/.25),0 4px 10px rgb(0 0 0/.15);background:#fff}
+.ph img{display:block;width:100%;height:auto}
+.st1{left:6%;top:30px;transform:rotate(-5deg)}.st2{right:6%;top:80px;transform:rotate(5deg)}
+@media(max-width:600px){.stage{min-height:420px}.ph{width:46%}}
+.band{padding:clamp(48px,7vw,96px) 0;background:var(--abg)}
+.band .w{display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.band .w{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.band.r .w>.pics{order:-1}}
+.ah{display:flex;align-items:center;gap:16px;margin-bottom:18px}.ah img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 20px rgb(0 0 0/.18)}
+.ah span{display:block;color:var(--aink);font-weight:700;font-size:15px}
+.band h2{font-size:clamp(32px,4.4vw,50px)}
+.lead{font-size:19px;margin-top:16px;max-width:60ch}
+.q{display:inline-block;margin-top:18px;font-weight:700;color:var(--aink);background:var(--card);border-radius:14px;padding:10px 14px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{background:var(--card);border-radius:18px;padding:14px 16px;border:1px solid var(--line)}
+.stats b{display:block;font:700 34px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--aink)}
+.stats span{font-size:14px;color:var(--mute)}
+.str{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px 22px}
+@media(min-width:700px){.str{grid-template-columns:1fr 1fr}}
+.str li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45}
+.str li svg{flex:none;color:#fff;background:var(--ab);border-radius:50%;padding:3px;width:22px;height:22px;margin-top:1px}
+.for{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;align-items:center}.for b{font-size:14px;margin-right:4px}
+.for span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.links .p{background:var(--ab);border-color:var(--ab);color:#fff}
+.pics{position:relative;min-height:520px}
+.pics .ph{width:min(240px,48%)}.pics .a1{left:2%;top:10px;transform:rotate(-4deg)}.pics .a2{right:2%;top:70px;transform:rotate(4deg)}
+@media(max-width:600px){.pics{min-height:400px}}
+.sec{padding:clamp(56px,7vw,100px) 0}
+.sec .hd{max-width:720px;margin-bottom:30px}.sec .hd p{color:var(--mute);font-size:19px;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl thead th{font-size:14px;color:var(--mute);font-weight:600}
+.tbl td.c{text-align:center;width:130px}
+.dot{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff}
+.dot.no{background:none;color:var(--mute)}
+@media(max-width:600px){.tbl td.c{width:72px}.tbl{font-size:15px}.tbl th,.tbl td{padding:12px 6px}}
+.feats{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.feat{background:var(--surf);border-radius:22px;padding:22px;display:grid;gap:8px;align-content:start}
+.feat .fi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+.feat h3{font-size:20px}.feat p{color:var(--mute);font-size:16px}
+.soon{margin-top:22px;border:2px dashed var(--line);border-radius:24px;padding:26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.soon div{flex:1;min-width:240px}.soon h3{margin-bottom:6px}.soon p{color:var(--mute)}
+.about{display:grid;gap:28px;align-items:center;background:#0b0b10;color:#f4f4f6;border-radius:32px;padding:clamp(26px,4vw,48px)}
+@media(min-width:800px){.about{grid-template-columns:auto 1fr}}
+.about img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid #FFC629;outline:4px solid #22D3EE}
+.about p{font-size:18px;opacity:.85;margin-top:12px;max-width:70ch}
+.about .btn{background:transparent;color:#fff;border-color:rgb(255 255 255/.4)}.about .btn.p{background:#fff;color:#0b0b10;border-color:#fff}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+:focus-visible{outline:3px solid #2F5BFF;outline-offset:3px}
+'''
+
+def page(l):
+    t=T[l];b="" if l=="es" else "../"
+    def A(app,k):return app[k][l]
+    bands=""
+    for i,a in enumerate(APPS):
+        s1,s2=[b+x for x in a["shots"][l]]
+        bands+=f'''<section class="band{' r' if i%2 else ''}" id="{a["id"]}" style="--abg:light-dark({a["bg"]},{a["bgd"]});--ab:{a["b"]};--aink:light-dark({a["ink"]},{a["inkd"]})">
+<div class="w"><div>
+<div class="ah"><img src="{b}{a["icon"]}" alt="" width="64" height="64"><div><span>{E(A(a,"tag"))}</span><h2>{E(a["name"])}</h2></div></div>
+<p class="lead">{E(A(a,"desc"))}</p>
+<p class="q">{E(t["ask"])}: {E(A(a,"q"))}</p>
+<div class="stats">{"".join(f'<div><b>{n}</b><span>{E(x[l])}</span></div>' for n,x in a["stats"])}</div>
+<ul class="str">{"".join(f'<li>{CHECK}<span>{E(s)}</span></li>' for s in A(a,"str"))}</ul>
+<div class="for"><b>{E(t["forw"])}:</b>{"".join(f'<span>{E(x)}</span>' for x in A(a,"for"))}</div>
+<div class="links"><a class="btn p" href="{a["web"] if l=="es" else a["en"]}">{E(t["open"])} {E(a["name"])} {ARROW}</a><a class="btn" href="{a["en"] if l=="es" else a["web"]}" hreflang="{'en' if l=='es' else 'es'}">{E(t["english"])}</a><a class="btn" href="{a["claude"]}">{E(t["claude"])}</a><a class="btn" href="{a["gh"]}">{E(t["gh"])}</a></div>
+</div>
+<div class="pics" aria-hidden="true"><div class="blob" style="width:70%;aspect-ratio:1;left:15%;top:60px;background:radial-gradient(circle at 30% 30%,{a["a"]},{a["b"]});opacity:.9"></div><div class="ph a1"><img src="{s1}" alt="" width="585" height="1266"></div><div class="ph a2"><img src="{s2}" alt="" width="585" height="1266"></div></div>
+</div></section>'''
+    col={a["id"]:a["b"] for a in APPS}
+    rows="".join(f'<tr><td>{E(q)}</td>'+"".join(f'<td class="c">{"<span class=dot style=background:"+col[a["id"]]+">"+CHECK+"</span>" if w in (a["id"],"both") else "<span class=\"dot no\" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span>"}</td>' for a in APPS)+'</tr>' for q,w in t["rows"])
+    head="".join(f'<th class="c"><a href="#{a["id"]}" style="text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:6px"><img src="{b}{a["icon"]}" alt="" width="36" height="36" style="border-radius:10px">{E(a["name"])}</a></th>' for a in APPS)
+    feats="".join(f'<div class="feat"><span class="fi">{ic(FI[i])}</span><h3>{E(n)}</h3><p>{E(d)}</p></div>' for i,(n,d) in enumerate(t["feats"]))
+    shots=[b+x for x in (APPS[0]["shots"][l][0],APPS[1]["shots"][l][0])]
+    ld={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"SoftwareApplication","position":i+1,"name":a["name"],"url":a["web"] if l=="es" else a["en"],"applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Carlos Gutiérrez","url":LI}} for i,a in enumerate(APPS)]}
+    return f'''<!DOCTYPE html>
+<html lang="{t["lang"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(t["title"])}</title>
+<meta name="description" content="{E(t["desc"])}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<link rel="canonical" href="{U}{'' if l=='es' else 'en/'}">
+<link rel="alternate" hreflang="es" href="{U}"><link rel="alternate" hreflang="en" href="{U}en/"><link rel="alternate" hreflang="x-default" href="{U}">
+<link rel="icon" href="{b}favicon.svg" type="image/svg+xml">
+<meta name="author" content="Carlos Gutiérrez">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Compass">
+<meta property="og:title" content="{E(t["title"])}"><meta property="og:description" content="{E(t["desc"])}">
+<meta property="og:url" content="{U}{'' if l=='es' else 'en/'}"><meta property="og:image" content="{U}og-{l}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{U}og-{l}.png">
+<meta name="theme-color" content="#0b0b10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace("<","\\u003c")}</script>
+<style>{CSS}</style>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="#top" aria-label="Compass">{MARK} Compass</a>
+<nav class="nav" aria-label="{'Secciones' if l=='es' else 'Sections'}"><a href="#apps">{E(t["nav"][0])}</a><a href="#cual">{E(t["nav"][1])}</a><a href="#sobre">{E(t["nav"][2])}</a></nav>
+<a class="lang" href="{t["otherhref"]}" hreflang="{'en' if l=='es' else 'es'}" lang="{'en' if l=='es' else 'es'}">{t["other"]}</a></div></header>
+<main id="top">
+<section class="hero"><div class="w"><div>
+<p class="kick"><i style="background:#FFC629"></i><i style="background:#22D3EE"></i>Carlos Gutiérrez · Data & UX Research</p>
+<h1>{E(t["h1"])}</h1><p class="sub">{E(t["sub"])}</p>
+<div class="ctas">{"".join(f'<a class="btn" href="#{a["id"]}"><img src="{b}{a["icon"]}" alt="" width="28" height="28">{E(a["name"])}</a>' for a in APPS)}</div></div>
+<div class="stage" aria-hidden="true"><div class="blob" style="width:56%;aspect-ratio:1;left:2%;top:120px;background:radial-gradient(circle at 30% 30%,#FFC629,#7429D6)"></div><div class="blob" style="width:56%;aspect-ratio:1;right:2%;top:20px;background:radial-gradient(circle at 30% 30%,#22D3EE,#2F5BFF)"></div>
+<div class="ph st1"><img src="{shots[0]}" alt="" width="585" height="1266"></div><div class="ph st2"><img src="{shots[1]}" alt="" width="585" height="1266"></div></div>
+</div></section>
+<div id="apps"></div>
+{bands}
+<section class="sec" id="cual"><div class="w"><div class="hd"><h2>{E(t["which"])}</h2><p>{E(t["whichsub"])}</p></div>
+<div style="overflow-x:auto;position:relative"><table class="tbl"><thead><tr><th><span style="position:absolute;left:-9999px">{'Necesidad' if l=='es' else 'Need'}</span></th>{head}</tr></thead><tbody>{rows}</tbody></table></div></div></section>
+<section class="sec" style="background:var(--surf);padding-top:clamp(48px,6vw,80px)"><div class="w"><div class="hd"><h2>{E(t["common"])}</h2></div><div class="feats">{feats.replace('class="feat"','class="feat" style="background:var(--card)"')}</div>
+<div class="soon"><div><h3>{E(t["soon"])}</h3><p>{E(t["soontxt"])}</p></div><a class="btn p" href="{LI}">{E(t["soonbtn"])} {ARROW}</a></div></div></section>
+<section class="sec" id="sobre"><div class="w"><div class="about"><img src="{b}img/carlos.jpg" alt="Carlos Gutiérrez" width="140" height="140"><div><h2>{E(t["about"])}</h2><p>{E(t["abouttxt"])}</p><div class="links"><a class="btn p" href="{LI}">{E(t["li"])}</a><a class="btn" href="{PORT}">{E(t["port"])}</a></div></div></div></div></section>
+</main>
+<footer><div class="w"><span>{E(t["foot"])}</span><span>{" · ".join(f'<a href="{a["web"] if l=="es" else a["en"]}">{E(a["name"])}</a>' for a in APPS)}</span></div></footer>
+</body></html>'''
+
+os.makedirs("en",exist_ok=True)
+open("index.html","w").write(page("es"));open("en/index.html","w").write(page("en"))
+open("favicon.svg","w").write(MARK.replace('width="36" height="36" ','xmlns="http://www.w3.org/2000/svg" ').replace("var(--bg)","#fff").replace('fill="currentColor"','fill="#0b0b10"'))
+print("ok")
