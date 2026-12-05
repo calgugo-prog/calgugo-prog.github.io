@@ -32,7 +32,7 @@ APPS = [
 T = {
  "es": dict(lang="es",title="Compass · Herramientas para decidir con evidencia · Carlos Gutiérrez",
   desc="Apps gratuitas de Carlos Gutiérrez para investigar con personas y analizar datos con rigor: Research Compass y Data Compass. En español e inglés, instalables y privadas.",
-  nav=["Apps","¿Cuál uso?","Sobre mí"],other="EN",otherhref="en/",
+  nav=["Apps","¿Cuál uso?","Sobre mí"],other="English",otherhref="en/",
   h1="Herramientas para decidir con evidencia",
   sub="Apps gratuitas para investigar con personas y analizar datos con rigor. Te dicen qué hacer, cómo hacerlo y en qué fijarte para no engañarte.",
   open="Abrir",english="Versión en inglés",claude="Con IA en Claude",gh="Código",forw="Ideal para",ask="Responde",
@@ -46,7 +46,7 @@ T = {
   shotalt="Captura de pantalla de"),
  "en": dict(lang="en",title="Compass · Tools to decide with evidence · Carlos Gutiérrez",
   desc="Free apps by Carlos Gutiérrez to research with people and analyze data rigorously: Research Compass and Data Compass. In English and Spanish, installable and private.",
-  nav=["Apps","Which one?","About me"],other="ES",otherhref="../",
+  nav=["Apps","Which one?","About me"],other="Español",otherhref="../",
   h1="Tools to decide with evidence",
   sub="Free apps to research with people and analyze data rigorously. They tell you what to do, how to do it and what to watch so you don't fool yourself.",
   open="Open",english="Versión en español",claude="With AI in Claude",gh="Code",forw="Ideal for",ask="Answers",
@@ -59,6 +59,7 @@ T = {
   li="LinkedIn",port="Portfolio",foot="© 2026 Carlos Gutiérrez. All rights reserved.",
   shotalt="Screenshot of"),
 }
+GLOBE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 LI="https://www.linkedin.com/in/calgugo/";PORT="https://www.notion.so/42962184f80281bf9b10ff6417ad637f"
 CHECK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>'
 ARROW='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -85,7 +86,7 @@ p{margin:0}a{color:inherit}
 .top .w{display:flex;align-items:center;gap:18px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;font:700 20px "Inter Tight",Inter,sans-serif;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
 .nav{display:flex;gap:4px}.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--mute)}.nav a:hover{background:var(--surf);color:var(--ink)}
-.lang{font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}
+.lang{font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px}.lang svg{color:var(--mute)}.lang:hover{border-color:var(--ink)}
 @media(max-width:720px){.nav{display:none}}
 .hero{padding:clamp(40px,7vw,96px) 0 clamp(30px,5vw,60px)}
 .hero .w{display:grid;gap:40px;align-items:center}
@@ -202,7 +203,7 @@ def page(l):
 <body>
 <header class="top"><div class="w"><a class="brand" href="#top" aria-label="Compass">{MARK} Compass</a>
 <nav class="nav" aria-label="{'Secciones' if l=='es' else 'Sections'}"><a href="#apps">{E(t["nav"][0])}</a><a href="#cual">{E(t["nav"][1])}</a><a href="#sobre">{E(t["nav"][2])}</a></nav>
-<a class="lang" href="{t["otherhref"]}" hreflang="{'en' if l=='es' else 'es'}" lang="{'en' if l=='es' else 'es'}">{t["other"]}</a></div></header>
+<a class="lang" href="{t["otherhref"]}" hreflang="{'en' if l=='es' else 'es'}" lang="{'en' if l=='es' else 'es'}">{GLOBE}{t["other"]}</a></div></header>
 <main id="top">
 <section class="hero"><div class="w"><div>
 <p class="kick"><i style="background:#FFC629"></i><i style="background:#22D3EE"></i>Carlos Gutiérrez · Data & UX Research</p>
