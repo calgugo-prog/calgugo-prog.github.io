@@ -3,11 +3,12 @@ const D=JSON.parse(document.getElementById("qdata").textContent),Q=D.q,ORD=["sc"
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function prog(){pr.innerHTML=Q.qs.map((_,k)=>`<i class="${k<=st?"on":""}"></i>`).join("")}
 function draw(){prog();if(st<Q.qs.length){const [t,o]=Q.qs[st];bd.innerHTML=`<span style="font-size:13px;font-weight:700;color:var(--mute)">${st+1} ${esc(Q.of)} ${Q.qs.length}</span><p class="qq">${esc(t)}</p>${o.map((z,k)=>`<button class="qo" type="button" data-a="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(z[0])}</span></button>`).join("")}${st?`<div class="qnav"><button class="qlink" type="button" data-q="back">← ${esc(Q.back)}</button></div>`:""}`;const f=bd.querySelector(".qo");if(f)f.focus({preventScroll:true});return}
- const sc={sc:0,rc:0,dc:0,ec:0};ans.forEach((a,k)=>{sc[Q.qs[k][1][a][1]]+=k===0?1.5:1});const path=ORD.slice().sort((a,b)=>sc[b]-sc[a]||ORD.indexOf(a)-ORD.indexOf(b)),w=D.apps[path[0]];
+ const sc={sc:0,rc:0,dc:0,ec:0};ans.forEach((a,k)=>{sc[Q.qs[k][1][a][1]]+=k===0?1.5:1});const path=ORD.slice().sort((a,b)=>sc[b]-sc[a]||ORD.indexOf(a)-ORD.indexOf(b)),w=D.apps[path[0]];T("quiz_resultado",{rec:path[0]});
  bd.innerHTML=`<div class="qres"><div class="qwin" style="--abg:light-dark(${w.bg},${w.bgd});--aink:light-dark(${w.ink},${w.inkd})"><img src="${w.i}" alt="" width="72" height="72"><div><span>${esc(Q.first)}</span><b>${esc(w.n)}</b><span style="font-weight:600">${esc(w.q)}</span></div></div><p class="qwhy">${esc(Q.why[path[0]])}</p><div class="qacts"><a class="btn p" href="${w.u}">${esc(Q.open)} ${esc(w.n)} →</a></div><h3 style="margin:6px 0 0;font-size:17px">${esc(Q.pathh)}</h3><ol class="qpath">${path.map(k=>{const a=D.apps[k];return `<li><img src="${a.i}" alt="" width="32" height="32"><span><b>${esc(a.n)}</b><small>${esc(a.dir)} · ${esc(a.q)}</small></span></li>`}).join("")}</ol><button class="qlink" type="button" data-q="restart">${esc(Q.restart)}</button></div>`;
  const a=bd.querySelector(".btn");if(a)a.focus({preventScroll:true})}
 let opener=null;
-function open(){opener=document.activeElement;st=0;ans=[];ov.hidden=false;document.body.style.overflow="hidden";draw()}
+const T=(e,p)=>{try{if(window.cgTrack)window.cgTrack(e,p)}catch(_){}};
+function open(){T("quiz_abierto");opener=document.activeElement;st=0;ans=[];ov.hidden=false;document.body.style.overflow="hidden";draw()}
 function close(){ov.hidden=true;document.body.style.overflow="";if(opener)opener.focus()}
 fab.addEventListener("click",open);
 ov.addEventListener("click",e=>{if(e.target===ov)return close();const o=e.target.closest("[data-a]");if(o){ans[st]=+o.dataset.a;st++;draw();return}const q=e.target.closest("[data-q]");if(!q)return;const v=q.dataset.q;if(v==="close")close();if(v==="back"){st=Math.max(0,st-1);ans.length=st;draw()}if(v==="restart"){st=0;ans=[];draw()}});

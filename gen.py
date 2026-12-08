@@ -208,6 +208,7 @@ p{margin:0}a{color:inherit}
 .about .btn{background:transparent;color:#fff;border-color:rgb(255 255 255/.4)}.about .btn.p{background:#fff;color:#0b0b10;border-color:#fff}
 footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.umopt{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}.umopt input{width:16px;height:16px;accent-color:currentColor;margin:0}.umnote{font-weight:600}
 .dirs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .dir{display:grid;gap:6px;align-content:start;padding:22px;border-radius:24px;background:var(--abg);text-decoration:none;border:1px solid var(--line);transition:transform .15s}
 .dir:hover{transform:translateY(-2px)}.dir img{width:56px;height:56px;flex:none;aspect-ratio:1/1;object-fit:cover;border-radius:15px;box-shadow:0 6px 16px rgb(0 0 0/.18);margin-bottom:6px}
@@ -263,11 +264,12 @@ const D=JSON.parse(document.getElementById("qdata").textContent),Q=D.q,ORD=["sc"
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function prog(){pr.innerHTML=Q.qs.map((_,k)=>`<i class="${k<=st?"on":""}"></i>`).join("")}
 function draw(){prog();if(st<Q.qs.length){const [t,o]=Q.qs[st];bd.innerHTML=`<span style="font-size:13px;font-weight:700;color:var(--mute)">${st+1} ${esc(Q.of)} ${Q.qs.length}</span><p class="qq">${esc(t)}</p>${o.map((z,k)=>`<button class="qo" type="button" data-a="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(z[0])}</span></button>`).join("")}${st?`<div class="qnav"><button class="qlink" type="button" data-q="back">← ${esc(Q.back)}</button></div>`:""}`;const f=bd.querySelector(".qo");if(f)f.focus({preventScroll:true});return}
- const sc={sc:0,rc:0,dc:0,ec:0};ans.forEach((a,k)=>{sc[Q.qs[k][1][a][1]]+=k===0?1.5:1});const path=ORD.slice().sort((a,b)=>sc[b]-sc[a]||ORD.indexOf(a)-ORD.indexOf(b)),w=D.apps[path[0]];
+ const sc={sc:0,rc:0,dc:0,ec:0};ans.forEach((a,k)=>{sc[Q.qs[k][1][a][1]]+=k===0?1.5:1});const path=ORD.slice().sort((a,b)=>sc[b]-sc[a]||ORD.indexOf(a)-ORD.indexOf(b)),w=D.apps[path[0]];T("quiz_resultado",{rec:path[0]});
  bd.innerHTML=`<div class="qres"><div class="qwin" style="--abg:light-dark(${w.bg},${w.bgd});--aink:light-dark(${w.ink},${w.inkd})"><img src="${w.i}" alt="" width="72" height="72"><div><span>${esc(Q.first)}</span><b>${esc(w.n)}</b><span style="font-weight:600">${esc(w.q)}</span></div></div><p class="qwhy">${esc(Q.why[path[0]])}</p><div class="qacts"><a class="btn p" href="${w.u}">${esc(Q.open)} ${esc(w.n)} →</a></div><h3 style="margin:6px 0 0;font-size:17px">${esc(Q.pathh)}</h3><ol class="qpath">${path.map(k=>{const a=D.apps[k];return `<li><img src="${a.i}" alt="" width="32" height="32"><span><b>${esc(a.n)}</b><small>${esc(a.dir)} · ${esc(a.q)}</small></span></li>`}).join("")}</ol><button class="qlink" type="button" data-q="restart">${esc(Q.restart)}</button></div>`;
  const a=bd.querySelector(".btn");if(a)a.focus({preventScroll:true})}
 let opener=null;
-function open(){opener=document.activeElement;st=0;ans=[];ov.hidden=false;document.body.style.overflow="hidden";draw()}
+const T=(e,p)=>{try{if(window.cgTrack)window.cgTrack(e,p)}catch(_){}};
+function open(){T("quiz_abierto");opener=document.activeElement;st=0;ans=[];ov.hidden=false;document.body.style.overflow="hidden";draw()}
 function close(){ov.hidden=true;document.body.style.overflow="";if(opener)opener.focus()}
 fab.addEventListener("click",open);
 ov.addEventListener("click",e=>{if(e.target===ov)return close();const o=e.target.closest("[data-a]");if(o){ans[st]=+o.dataset.a;st++;draw();return}const q=e.target.closest("[data-q]");if(!q)return;const v=q.dataset.q;if(v==="close")close();if(v==="back"){st=Math.max(0,st-1);ans.length=st;draw()}if(v==="restart"){st=0;ans=[];draw()}});
@@ -283,7 +285,7 @@ def quiz(l,b):
 
     return f'''<button class="qfab" id="qfab" type="button" aria-haspopup="dialog"><span class="qdial"><i>{needle}</i></span><span>{E(q["fab"])}<small>{E(q["fabs"])}</small></span><span class="qdot" aria-hidden="true"></span></button>
 <div class="qov" id="qov" hidden><div class="qbox" role="dialog" aria-modal="true" aria-labelledby="qtt"><div class="qhd"><button class="qx" type="button" data-q="close" aria-label="{E(q["close"])}">×</button><span style="font-size:13px;font-weight:700;color:#C5F04A">Compass</span><h2 id="qtt">{E(q["title"])}</h2><p>{E(q["sub"])}</p><div class="qprog" id="qprog"></div></div><div class="qbd" id="qbd" aria-live="polite"></div></div></div>
-<script type="application/json" id="qdata">'''+data+'''</script><script src="'''+b+'''quiz.js" defer></script>'''
+<script type="application/json" id="qdata">'''+data+'''</script><script src="'''+b+'''quiz.js" defer></script><script src="'''+b+'''um.js" defer></script>'''
 
 def page(l):
     t=T[l];b="" if l=="es" else "../"
@@ -316,7 +318,7 @@ def page(l):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(t["title"])}</title>
 <meta name="description" content="{E(t["desc"])}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; base-uri 'self'; form-action 'none'; object-src 'none'">
 <link rel="canonical" href="{U}{'' if l=='es' else 'en/'}">
 <link rel="alternate" hreflang="es" href="{U}"><link rel="alternate" hreflang="en" href="{U}en/"><link rel="alternate" hreflang="x-default" href="{U}">
 <link rel="icon" href="{b}favicon.svg" type="image/svg+xml">
@@ -356,11 +358,11 @@ def page(l):
 <div class="soon"><div><h3>{E(t["soon"])}</h3><p>{E(t["soontxt"])}</p></div><a class="btn p" href="{LI}">{E(t["soonbtn"])} {ARROW}</a></div></div></section>
 <section class="sec" id="sobre"><div class="w"><div class="about"><img src="{b}img/carlos.jpg" alt="Carlos Gutiérrez" width="140" height="140"><div><h2>{E(t["about"])}</h2><p>{E(t["abouttxt"])}</p><div class="links"><a class="btn p" href="{LI}">{E(t["li"])}</a><a class="btn" href="{PORT}">{E(t["port"])}</a></div></div></div></div></section>
 </main>
-<footer><div class="w"><span>{E(t["foot"])}</span><span>{" · ".join(f'<a href="{a["web"] if l=="es" else a["en"]}">{E(a["name"])}</a>' for a in APPS)}</span></div></footer>
+<footer><div class="w"><span>{E(t["foot"])}</span><span>{" · ".join(f'<a href="{a["web"] if l=="es" else a["en"]}">{E(a["name"])}</a>' for a in APPS)}</span><label class="umopt"><input type="checkbox" data-anopt="1" checked> {E("Medición anónima de visitas, sin cookies" if l=="es" else "Anonymous visit measurement, no cookies")} <span id="umnote" class="umnote" aria-live="polite"></span></label></div></footer>
 {quiz(l,b)}
 </body></html>'''
 
 os.makedirs("en",exist_ok=True)
-open("quiz.js","w").write(QJS);open("index.html","w").write(page("es"));open("en/index.html","w").write(page("en"))
+open("quiz.js","w").write(QJS);open("um.js","w").write(open("/home/claude/um.js").read().replace("__APP__","hub").replace("__TITLE__","Compass · Carlos Gutiérrez"));open("index.html","w").write(page("es"));open("en/index.html","w").write(page("en"))
 open("favicon.svg","w").write(MARK.replace('width="36" height="36" ','xmlns="http://www.w3.org/2000/svg" ').replace("var(--bg)","#fff").replace('fill="currentColor"','fill="#0b0b10"'))
 print("ok")
