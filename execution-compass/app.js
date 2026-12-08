@@ -93,7 +93,7 @@ const liLink=(cls,txt)=>`<a class="${cls}" href="${esc(DC.AUTHOR.url)}" target="
 
 /* ---- logo e íconos ---- */
 /* colibrí: precisión, velocidad y foco */
-const bird=(g,dark,gw)=>`<path d="M30 92L22 70L42 62Z" fill="${dark}"/><path d="M34 82L8 96L22 76Z" fill="url(#${gw})"/><path d="M38 82L22 104L34 80Z" fill="url(#${g})"/><path d="M62 30C50 31 38 42 33 58L30 88L44 74C58 70 72 62 78 50C82 40 74 29 62 30Z" fill="${dark}" transform="translate(2.5 2.5)"/><path d="M62 30C50 31 38 42 33 58L30 88L44 74C58 70 72 62 78 50C82 40 74 29 62 30Z" fill="url(#${g})"/><path d="M50 50C44 32 30 16 6 8C22 22 32 38 38 60Z" fill="url(#${gw})"/><path d="M54 46C52 30 46 16 34 4C40 20 42 34 42 56Z" fill="url(#${gw})" opacity=".75"/><path d="M76 38L99 20" stroke="#E9FFB0" stroke-width="3.4" stroke-linecap="round"/><path d="M58 54C66 60 74 58 79 50C79 60 70 67 59 63Z" fill="#FF4FA3"/><circle cx="67" cy="38" r="3.4" fill="#06170F"/><circle cx="68.2" cy="36.8" r="1.1" fill="#fff"/>`;
+const bird=(g,dark,gw)=>`<path d="M30 92L22 70L42 62Z" fill="${dark}"/><path d="M34 82L8 96L22 76Z" fill="url(#${gw})"/><path d="M38 82L22 104L34 80Z" fill="url(#${g})"/><path d="M62 30C50 31 38 42 33 58L30 88L44 74C58 70 72 62 78 50C82 40 74 29 62 30Z" fill="${dark}" transform="translate(2.5 2.5)"/><path d="M62 30C50 31 38 42 33 58L30 88L44 74C58 70 72 62 78 50C82 40 74 29 62 30Z" fill="url(#${g})"/><path class="wg w1" d="M50 50C44 32 30 16 6 8C22 22 32 38 38 60Z" fill="url(#${gw})"/><path class="wg w2" d="M54 46C52 30 46 16 34 4C40 20 42 34 42 56Z" fill="url(#${gw})" opacity=".75"/><path d="M76 38L99 20" stroke="#E9FFB0" stroke-width="3.4" stroke-linecap="round"/><path d="M58 54C66 60 74 58 79 50C79 60 70 67 59 63Z" fill="#FF4FA3"/><circle cx="67" cy="38" r="3.4" fill="#06170F"/><circle cx="68.2" cy="36.8" r="1.1" fill="#fff"/>`;
 const birdDefs=g=>`<linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FFC9"/><stop offset=".5" stop-color="#B9F23F"/><stop offset="1" stop-color="#14B86E"/></linearGradient><linearGradient id="${g}w" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5BE39A"/><stop offset="1" stop-color="#E9FFB0"/></linearGradient>`;
 let logoN=0;
 const logo=(sz=32)=>{const g="lg"+(++logoN);return `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><defs>${birdDefs(g)}<linearGradient id="${g}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3324"/><stop offset="1" stop-color="#03130C"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${g}b)"/><circle cx="32" cy="31" r="25" fill="none" stroke="#D9FFE9" stroke-opacity=".16"/><path d="M57 31h-3M7 31h3M32 6v3" stroke="#D9FFE9" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(8.5 4) scale(.47)">${bird(g,"#0A5A3A",g+"w")}</g><path d="M32 61l2-4.6L32 52l-2 4.4z" fill="#FFC857"/><path d="M27.5 56.4L32 57.8l4.5-1.4L32 55z" fill="#FFC857" opacity=".75"/></svg>`};
@@ -222,35 +222,46 @@ function compassArt(sel,interactive=true){
  const wedge=(r1,r2,a0,a1)=>{const [x1,y1]=pt(r2,a0),[x2,y2]=pt(r2,a1),[x3,y3]=pt(r1,a1),[x4,y4]=pt(r1,a0),l=a1-a0>180?1:0;return `M${x1} ${y1}A${r2} ${r2} 0 ${l} 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${l} 0 ${x4} ${y4}Z`};
  const M=[["pri",0,x("Priorizar","Prioritize"),"priorizar","layers"],["com",90,x("Comprometer","Commit"),"okrs","target"],["eje",180,x("Ejecutar","Execute"),"seguimiento","radar"],["gov",270,x("Gobierno","Governance"),"gobierno","cal"]];
  const tgt=sel&&MODC[sel]?sel:(["pri","com","eje","gov"].find(k=>PR[k]<1)||"eje");const ta=M.find(m=>m[0]===tgt)[1];
- const R1=50,R2=100;const pc=v=>Math.round(v*100)+"%";
- const lbl=(a,ico,t2,on)=>{const [lx,ly]=pt(75,a);const c=on?"#03130C":"#0A5A3A";return `<g transform="translate(${lx-13} ${ly-(t2?24:13)}) scale(1.08)" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${P[ico]}</g>${t2?`<text x="${lx}" y="${ly+16}" text-anchor="middle" font-size="12" font-weight="800" fill="${c}" font-family="Inter Tight,Inter,sans-serif">${esc(t2)}</text>`:""}`};
+ const R1=52,R2=104;const pc=v=>Math.round(v*100)+"%";
+ const lbl=(a,ico,t2,on)=>{const [lx,ly]=pt(78,a);const c=on?"#03130C":"#EFFFD6";return `<g transform="translate(${lx-13} ${ly-(t2?24:13)}) scale(1.08)" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${P[ico]}</g>${t2?`<text x="${lx}" y="${ly+16}" text-anchor="middle" font-size="12" font-weight="800" fill="${c}" font-family="Inter Tight,Inter,sans-serif">${esc(t2)}</text>`:""}`};
  let W="";
- M.forEach(([k,a,n,r,ico])=>{const c=MODC[k],pv=PR[k];W+=`<g${interactive?` class="hit" data-act="artgo" data-v="${r}"`:""}><title>${esc(n)}${pv?" · "+pc(pv):""}</title><path d="${wedge(R1,R2,a-41,a+41)}" fill="${c[1]}" fill-opacity=".2" stroke="#fff" stroke-width="2"/>${pv?`<path d="${wedge(R1,R1+(R2-R1)*pv,a-41,a+41)}" fill="url(#${i}${k})"/>`:""}${lbl(a,ico,interactive&&pv>0?pc(pv):"",interactive&&pv>=.62)}</g>`});
- const ticks=Array.from({length:32},(_,k)=>{const a=k*11.25,[x1,y1]=pt(112,a),[x2,y2]=pt(k%8===0?103:k%2===0?106:108,a);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0A5A3A" stroke-width="${k%8===0?2.4:1.3}" stroke-linecap="round" opacity=".7"/>`}).join("");
- const flip=ta===270;const kt=`translate(${cx} ${cy+2}) scale(${flip?-.6:.6} .6) translate(-52 -56)`;
- const star=(()=>{const [sx,sy]=pt(121,180);return `<path d="M${sx} ${sy-9}l3 6.5 6.5 2.5-6.5 2.5-3 6.5-3-6.5-6.5-2.5 6.5-2.5z" fill="#FFC857"/>`})();
- return `<svg class="duck" viewBox="52 2 296 300" role="${interactive?"group":"img"}" aria-label="${esc(x("Brújula de Execution Compass: priorizar ","Execution Compass dial: prioritize ")+pc(PR.pri)+x(", comprometer ",", commit ")+pc(PR.com)+x(", ejecutar ",", execute ")+pc(PR.eje)+x(", gobierno ",", governance ")+pc(PR.gov))}">
+ M.forEach(([k,a,n,r,ico])=>{const pv=PR[k];W+=`<g${interactive?` class="hit" data-act="artgo" data-v="${r}"`:""}><title>${esc(n)}${pv?" · "+pc(pv):""}</title><path d="${wedge(R1,R2,a-42,a+42)}" fill="url(#${i}${k})" fill-opacity="${k===tgt?.34:.2}" stroke="#C5F04A" stroke-opacity=".14" stroke-width="1.2"/>${pv?`<path d="${wedge(R1,R1+(R2-R1)*pv,a-42,a+42)}" fill="url(#${i}${k})"/>`:""}${lbl(a,ico,interactive&&pv>0?pc(pv):"",interactive&&pv>=.62)}</g>`});
+ const ticks=Array.from({length:48},(_,k)=>{const a=k*7.5,[x1,y1]=pt(116,a),[x2,y2]=pt(k%12===0?106:k%3===0?109:112,a);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${k%12===0?"#C5F04A":"#D9FFE9"}" stroke-opacity="${k%12===0?.9:.35}" stroke-width="${k%12===0?2.6:1.2}" stroke-linecap="round"/>`}).join("");
+ const [sx,sy]=pt(126,180);
+ const star=`<g filter="url(#${i}gl)"><path d="M${sx} ${sy-11}l3.4 7.6 7.6 3.4-7.6 3.4-3.4 7.6-3.4-7.6-7.6-3.4 7.6-3.4z" fill="#FFC857"/></g>`;
+ const flip=ta===270;const kt=`translate(${cx} ${cy+3}) scale(${flip?-.74:.74} .74) translate(-53 -56)`;
+ return `<svg class="duck ecdial" viewBox="48 0 304 304" role="${interactive?"group":"img"}" aria-label="${esc(x("Brújula de Execution Compass: priorizar ","Execution Compass dial: prioritize ")+pc(PR.pri)+x(", comprometer ",", commit ")+pc(PR.com)+x(", ejecutar ",", execute ")+pc(PR.eje)+x(", gobierno ",", governance ")+pc(PR.gov))}">
 <defs>
- ${Object.entries(MODC).map(([k,c])=>`<linearGradient id="${i}${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`).join("")}
- <radialGradient id="${i}rim" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#C5F04A"/><stop offset=".45" stop-color="#0E9F6E"/><stop offset="1" stop-color="#03130C"/></radialGradient>
- <radialGradient id="${i}face" cx="42%" cy="35%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F4FDEF"/><stop offset="1" stop-color="#D3F0DC"/></radialGradient>
+ ${Object.entries(MODC).map(([k,c])=>`<linearGradient id="${i}${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`).join("")}
+ <linearGradient id="${i}rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7EECB0"/><stop offset=".22" stop-color="#14B86E"/><stop offset=".6" stop-color="#0A5A3A"/><stop offset="1" stop-color="#021009"/></linearGradient>
+ <linearGradient id="${i}rim2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5BE39A"/><stop offset=".5" stop-color="#0B3D28"/><stop offset="1" stop-color="#031A10"/></linearGradient>
+ <radialGradient id="${i}face" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#0F4A32"/><stop offset=".6" stop-color="#072A1C"/><stop offset="1" stop-color="#03140C"/></radialGradient>
+ <radialGradient id="${i}hub" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#1B6B48"/><stop offset=".7" stop-color="#0A3524"/><stop offset="1" stop-color="#05200F"/></radialGradient>
+ <radialGradient id="${i}halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C5F04A" stop-opacity=".55"/><stop offset=".55" stop-color="#3DD68C" stop-opacity=".18"/><stop offset="1" stop-color="#3DD68C" stop-opacity="0"/></radialGradient>
+ <radialGradient id="${i}aura" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#3DD68C" stop-opacity=".35"/><stop offset="1" stop-color="#3DD68C" stop-opacity="0"/></radialGradient>
  ${birdDefs(i+"bd")}
- <linearGradient id="${i}gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#E08A3C"/></linearGradient>
- <radialGradient id="${i}s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <linearGradient id="${i}gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0C2"/><stop offset=".5" stop-color="#FFC857"/><stop offset="1" stop-color="#E08A3C"/></linearGradient>
+ <radialGradient id="${i}s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#03130C" stop-opacity=".45"/><stop offset="1" stop-color="#03130C" stop-opacity="0"/></radialGradient>
  <filter id="${i}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="${i}gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="${i}sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter>
 </defs>
-<ellipse cx="${cx}" cy="290" rx="128" ry="11" fill="url(#${i}s)"/>
-<circle cx="${cx}" cy="${cy+9}" r="132" fill="#03130C"/>
-<circle cx="${cx}" cy="${cy}" r="132" fill="url(#${i}rim)"/>
-<path d="M${cx-96} ${cy-80}A132 132 0 0 1 ${cx+40} ${cy-126}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
-<circle cx="${cx}" cy="${cy}" r="114" fill="#064D33"/><circle cx="${cx}" cy="${cy}" r="111" fill="url(#${i}face)"/>
-${ticks}${star}
+<circle cx="${cx}" cy="${cy}" r="150" fill="url(#${i}aura)"/>
+<ellipse cx="${cx}" cy="294" rx="122" ry="9" fill="url(#${i}s)"/>
+<circle cx="${cx}" cy="${cy+7}" r="136" fill="#021009"/>
+<circle cx="${cx}" cy="${cy}" r="136" fill="url(#${i}rim)"/>
+<circle cx="${cx}" cy="${cy}" r="127" fill="url(#${i}rim2)"/>
+<path d="M${cx-104} ${cy-78}A132 132 0 0 1 ${cx+30} ${cy-130}" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="4" stroke-linecap="round"/>
+<circle cx="${cx}" cy="${cy}" r="121" fill="url(#${i}face)" stroke="#C5F04A" stroke-opacity=".18" stroke-width="1.5"/>
+${ticks}
 ${W}
-<path d="${wedge(103.5,107.5,ta-41,ta+41)}" fill="url(#${i}gold)"/>
-<circle cx="${cx}" cy="${cy}" r="${R1-3}" fill="url(#${i}face)" stroke="#BFE5CB" stroke-width="2"/>
-<ellipse cx="${cx}" cy="${cy+33}" rx="22" ry="5" fill="#064D33" opacity=".25" filter="url(#${i}f)"/>
-<g transform="${kt}">${bird(i+"bd","#0A5A3A",i+"bdw")}</g>
-<ellipse cx="${cx-40}" cy="${cy-78}" rx="46" ry="12" transform="rotate(-28 ${cx-40} ${cy-78})" fill="#fff" opacity=".35" filter="url(#${i}f)"/>
+<path d="${wedge(119,123,ta-42,ta+42)}" fill="url(#${i}gold)" filter="url(#${i}gl)"/>
+<circle cx="${cx}" cy="${cy}" r="${R1}" fill="url(#${i}hub)" stroke="#C5F04A" stroke-opacity=".55" stroke-width="2"/>
+<circle cx="${cx}" cy="${cy}" r="${R1-6}" fill="url(#${i}halo)" class="ecglow"/>
+<circle cx="${cx}" cy="${cy}" r="${R1-1}" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1" stroke-dasharray="2 5"/>
+<g class="ecbird"><g transform="${kt}" filter="url(#${i}sh)">${bird(i+"bd","#04301F",i+"bdw")}</g></g>
+${star}
+<ellipse cx="${cx-46}" cy="${cy-84}" rx="44" ry="10" transform="rotate(-30 ${cx-46} ${cy-84})" fill="#fff" opacity=".16" filter="url(#${i}f)"/>
 </svg>`}
 
 /* ---- carruseles con flechas ---- */
@@ -317,13 +328,18 @@ VIEWS.diagnostico=function(){const D=diagCalc(),Q=DC.DIAG;
   <section class="card stack"><h3>${esc(x("Los cuatro niveles","The four levels"))}</h3>${Q.lv.map((l,k)=>`<div class="row nw" style="gap:10px;align-items:flex-start${k===D.lv?";font-weight:600":""}"><span class="num" style="${k===D.lv?"background:var(--uvaS)":"background:var(--surf2);color:var(--ink)"}">${k+1}</span><span class="small"><b>${esc(l.n)}</b> · ${nf(l.r[0],1)}–${nf(l.r[1],1)}. ${esc(l.d)}</span></div>`).join("")}</section>`
  :`<section class="card stack"><h3>${esc(x("Tu resultado aparecerá aquí","Your result will show here"))}</h3><p class="small muted">${esc(x("Responde con honestidad: lo que pasa hoy, no lo que debería pasar.","Answer honestly: what happens today, not what should happen."))}</p></section>`}
  ${D.n?`<button class="btn sm ow" data-act="diagclear" style="width:max-content">${esc(x("Volver a empezar","Start over"))}</button>`:""}</aside></div>`};
-function onboarding(){if(SHEET||$("#onbs"))return;
- openSheet(`<div id="onbs" class="stack l"><div class="row sp nw" style="align-items:flex-start"><div class="row nw" style="gap:14px">${logo(56)}<div><h2>Execution Compass</h2><p class="muted small">${esc(x("Tu brújula para hacer realidad lo que se decidió.","Your compass to make what was decided happen."))}</p></div></div><button class="ib" data-act="onbskip" aria-label="${esc(x("Cerrar","Close"))}">${ic("x",20)}</button></div>
- <div style="max-width:320px;margin:-8px auto -12px;width:100%">${compassArt("",false)}</div>
- <ul class="kchk">${[x("Una sola agenda de iniciativas con ficha y caso de negocio","One agenda of initiatives with brief and business case"),x("Priorización máx–mín con pesos que tú ajustas y línea de corte por capacidad","Min–max prioritization with weights you adjust and a capacity cut line"),x("OKRs en cascada con revisión de calidad en vivo","Cascading OKRs with live quality review"),x("Radar de Iniciativas quincenal con semáforo calculado","Biweekly Initiative Radar with calculated traffic lights"),x("Calendario de gobierno en .ics y 12 plantillas","Governance calendar in .ics and 12 templates")].map(t=>`<li>${ic("check",18)}<span>${esc(t)}</span></li>`).join("")}</ul>
+function onboarding(){if(SHEET||$("#onbs"))return;const A=DC.AUTHOR;
+ const steps=[["layers",DC.STEPS.pri.n,DC.STEPS.pri.s],["target",DC.STEPS.com.n,DC.STEPS.com.s],["radar",DC.STEPS.eje.n,x("Radar y valor","Radar and value")]];
+ const feats=[["scales",x("Ranking máx–mín y línea de corte","Min–max ranking and cut line")],["check",x("OKRs con revisión de calidad","OKRs with quality review")],["radar",x("Radar con semáforo calculado","Radar with calculated lights")],["cal",x("Calendario .ics y 12 plantillas","Calendar .ics and 12 templates")]];
+ openSheet(`<div id="onbs" class="ecob"><div class="onbhero"><div class="onbtop"><span class="onbpill">${ic("compass",14)} ${esc(x("El Sur de la brújula Compass","The South of the Compass family"))}</span><button class="ib onbx" data-act="onbskip" aria-label="${esc(x("Cerrar","Close"))}">${ic("x",20)}</button></div>
+ <div class="onbart">${compassArt("",false)}</div>
+ <h2 class="onbt">Execution Compass</h2><p class="onbs">${esc(x("Prioriza, comprométete y ejecuta.","Prioritize, commit and execute."))} <span>${esc(x("Del portafolio al valor medido.","From portfolio to measured value."))}</span></p>
+ <ol class="onbsteps">${steps.map((z,k)=>`<li><span class="osi">${k+1}</span><span><b>${esc(z[1])}</b><i>${esc(z[2])}</i></span></li>`).join("")}</ol></div>
+ <div class="onbbody stack l"><ul class="onbf">${feats.map(z=>`<li><span>${ic(z[0],18)}</span>${esc(z[1])}</li>`).join("")}</ul>
+ <div class="onbadv">${authorPic(40)}<span class="small"><b>${esc(x("Asesoría de ","Advice from "))}${esc(A.name)}</b><br><span class="muted">${esc(x("Respuesta en menos de 1 hora","Reply in less than 1 hour"))}</span></span></div>
  <label>${esc(x("¿Cómo te llamas?","What's your name?"))} <span class="hint">${esc(x("Opcional. Solo para saludarte.","Optional. Just to greet you."))}</span><input id="ob-name" maxlength="40" autocomplete="given-name" value="${esc(S.name)}"></label>
  <div class="stack" style="gap:8px"><b>${esc(x("¿Qué te trae hoy?","What brings you here today?"))}</b>${pathPicker()}</div>
- <p class="xs muted">${ic("lock",14)} ${esc(x("Lo que escribes se guarda en tu cuenta o en este dispositivo. Nadie más lo ve, salvo las solicitudes que decidas enviar.","What you write is saved in your account or on this device. Nobody else sees it, except the requests you choose to send."))}</p><button class="lnk" data-act="onbskip" style="justify-self:start">${esc(x("Explorar por mi cuenta","Explore on my own"))}</button></div>`,"Execution Compass")}
+ <div class="row sp"><p class="xs muted" style="flex:1;min-width:220px">${ic("lock",14)} ${esc(x("Lo que escribes se guarda en tu cuenta o en este dispositivo. Nadie más lo ve, salvo las solicitudes que decidas enviar.","What you write is saved in your account or on this device. Nobody else sees it, except the requests you choose to send."))}</p><button class="lnk" data-act="onbskip">${esc(x("Explorar por mi cuenta","Explore on my own"))}</button></div></div></div>`,"Execution Compass","onbov")}
 /* ===== portafolio (AUP) ===== */
 const iById=id=>S.inits.find(i=>i.id===id);
 const oById=id=>S.okrs.find(o=>o.id===id);
