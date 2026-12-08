@@ -1,0 +1,18 @@
+{
+const D=JSON.parse(document.getElementById("qdata").textContent),Q=D.q,ORD=["sc","rc","dc","ec"];let st=0,ans=[];const $=s=>document.getElementById(s),ov=$("qov"),bd=$("qbd"),pr=$("qprog"),fab=$("qfab");
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function prog(){pr.innerHTML=Q.qs.map((_,k)=>`<i class="${k<=st?"on":""}"></i>`).join("")}
+function draw(){prog();if(st<Q.qs.length){const [t,o]=Q.qs[st];bd.innerHTML=`<span style="font-size:13px;font-weight:700;color:var(--mute)">${st+1} ${esc(Q.of)} ${Q.qs.length}</span><p class="qq">${esc(t)}</p>${o.map((z,k)=>`<button class="qo" type="button" data-a="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(z[0])}</span></button>`).join("")}${st?`<div class="qnav"><button class="qlink" type="button" data-q="back">← ${esc(Q.back)}</button></div>`:""}`;const f=bd.querySelector(".qo");if(f)f.focus({preventScroll:true});return}
+ const sc={sc:0,rc:0,dc:0,ec:0};ans.forEach((a,k)=>{sc[Q.qs[k][1][a][1]]+=k===0?1.5:1});const path=ORD.slice().sort((a,b)=>sc[b]-sc[a]||ORD.indexOf(a)-ORD.indexOf(b)),w=D.apps[path[0]];
+ bd.innerHTML=`<div class="qres"><div class="qwin" style="--abg:light-dark(${w.bg},${w.bgd});--aink:light-dark(${w.ink},${w.inkd})"><img src="${w.i}" alt="" width="72" height="72"><div><span>${esc(Q.first)}</span><b>${esc(w.n)}</b><span style="font-weight:600">${esc(w.q)}</span></div></div><p class="qwhy">${esc(Q.why[path[0]])}</p><div class="qacts"><a class="btn p" href="${w.u}">${esc(Q.open)} ${esc(w.n)} →</a></div><h3 style="margin:6px 0 0;font-size:17px">${esc(Q.pathh)}</h3><ol class="qpath">${path.map(k=>{const a=D.apps[k];return `<li><img src="${a.i}" alt="" width="32" height="32"><span><b>${esc(a.n)}</b><small>${esc(a.dir)} · ${esc(a.q)}</small></span></li>`}).join("")}</ol><button class="qlink" type="button" data-q="restart">${esc(Q.restart)}</button></div>`;
+ const a=bd.querySelector(".btn");if(a)a.focus({preventScroll:true})}
+let opener=null;
+function open(){opener=document.activeElement;st=0;ans=[];ov.hidden=false;document.body.style.overflow="hidden";draw()}
+function close(){ov.hidden=true;document.body.style.overflow="";if(opener)opener.focus()}
+fab.addEventListener("click",open);
+ov.addEventListener("click",e=>{if(e.target===ov)return close();const o=e.target.closest("[data-a]");if(o){ans[st]=+o.dataset.a;st++;draw();return}const q=e.target.closest("[data-q]");if(!q)return;const v=q.dataset.q;if(v==="close")close();if(v==="back"){st=Math.max(0,st-1);ans.length=st;draw()}if(v==="restart"){st=0;ans=[];draw()}});
+document.addEventListener("keydown",e=>{if(ov.hidden)return;if(e.key==="Escape")close();if(e.key==="Tab"){const f=[...ov.querySelectorAll("button,a")].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){let ly=scrollY,v=0,raf=0;const ndl=fab.querySelector("svg");
+ const tick=()=>{const y=scrollY,d=y-ly;ly=y;v=v*.82+d*.18;const lift=Math.max(-14,Math.min(14,-v*.6)),tilt=Math.max(-6,Math.min(6,v*.25));fab.style.transform=`translateY(${lift}px) rotate(${tilt}deg)`;ndl.style.transform=`rotate(${(y*.35)%360}deg)`;if(Math.abs(v)>.2)raf=requestAnimationFrame(tick);else{raf=0;fab.style.transform=""}};
+ addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true})}
+}
