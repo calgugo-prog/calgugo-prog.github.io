@@ -85,7 +85,7 @@ T = {
 
 # ---- portugués (pt-BR): se traduce a partir del español con /home/claude/i18n/hub_pt.json ----
 PTM=json.load(open('/home/claude/i18n/hub_pt.json'))
-PT_APPS={"ec"}  # apps que ya tienen versión en portugués; las demás enlazan a su versión en inglés
+PT_APPS={"ec","sc"}  # apps que ya tienen versión en portugués; las demás enlazan a su versión en inglés
 def _tr(x):
     if isinstance(x,str): return PTM.get(x,x)
     if isinstance(x,list): return [_tr(y) for y in x]
