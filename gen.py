@@ -82,6 +82,29 @@ T = {
   li="LinkedIn",port="Portfolio",foot="© 2026 Carlos Gutiérrez. All rights reserved.",
   shotalt="Screenshot of"),
 }
+
+# ---- portugués (pt-BR): se traduce a partir del español con /home/claude/i18n/hub_pt.json ----
+PTM=json.load(open('/home/claude/i18n/hub_pt.json'))
+PT_APPS={"ec"}  # apps que ya tienen versión en portugués; las demás enlazan a su versión en inglés
+def _tr(x):
+    if isinstance(x,str): return PTM.get(x,x)
+    if isinstance(x,list): return [_tr(y) for y in x]
+    if isinstance(x,tuple): return tuple(_tr(y) for y in x)
+    if isinstance(x,dict): return {k:_tr(v) for k,v in x.items()}
+    return x
+for a in APPS:
+    for k,v in list(a.items()):
+        if isinstance(v,dict) and "es" in v and "en" in v and k!="shots": v["pt"]=_tr(v["es"])
+    a["stats"]=[(n,dict(d,pt=_tr(d["es"]))) for n,d in a["stats"]]
+    if a.get("adv"):
+        for k in ("role","cta"): a["adv"][k]["pt"]=_tr(a["adv"][k]["es"])
+    a["pt"]=a["web"]+"pt/" if a["id"] in PT_APPS else a["en"]
+    a["shots"]["pt"]=[x.replace("-es.webp","-pt.webp") for x in a["shots"]["es"]] if a["id"] in PT_APPS else a["shots"]["en"]
+QUIZ["pt"]=_tr(QUIZ["es"])
+T["pt"]=_tr(T["es"]);T["pt"]["lang"]="pt-BR"
+def URL(a,l): return a["web"] if l=="es" else a["en"] if l=="en" else a["pt"]
+def HOMEIMG(i,l): return f"img/{i}-home-{l if (l!='pt' or i in PT_APPS) else 'en'}.webp"
+LN={"es":("Español",""),"en":("English","en/"),"pt":("Português","pt/")}
 GLOBE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 LI="https://www.linkedin.com/in/calgugo/";PORT="https://www.notion.so/42962184f80281bf9b10ff6417ad637f"
 CHECK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>'
@@ -141,7 +164,7 @@ p{margin:0}a{color:inherit}
 .top .w{display:flex;align-items:center;gap:18px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;font:700 20px "Inter Tight",Inter,sans-serif;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
 .nav{display:flex;gap:4px}.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--mute)}.nav a:hover{background:var(--surf);color:var(--ink)}
-.lang{font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px}.lang svg{color:var(--mute)}.lang:hover{border-color:var(--ink)}
+.lang{font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px}.lang svg{color:var(--mute)}.lang:hover{border-color:var(--ink)}.langs{display:inline-flex;align-items:center;gap:6px}.langs>svg{color:var(--mute);flex:none}.langs .lang{padding:9px 12px}@media(max-width:520px){.langs>svg{display:none}.langs .lang{padding:8px 10px;font-size:13px}}
 @media(max-width:720px){.nav{display:none}}
 .hero{padding:clamp(40px,7vw,96px) 0 clamp(30px,5vw,60px)}
 .hero .w{display:grid;gap:40px;align-items:center}
@@ -279,7 +302,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){let ly=scrollY,v=0,r
  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true})}
 }'''
 def quiz(l,b):
-    q=QUIZ[l];apps={a["id"]:{"n":a["name"],"i":b+a["icon"],"u":a["web"] if l=="es" else a["en"],"q":a["q"][l],"dir":a["dir"][l],"bg":a["bg"],"bgd":a["bgd"],"ink":a["ink"],"inkd":a["inkd"]} for a in APPS}
+    q=QUIZ[l];apps={a["id"]:{"n":a["name"],"i":b+a["icon"],"u":URL(a,l),"q":a["q"][l],"dir":a["dir"][l],"bg":a["bg"],"bgd":a["bgd"],"ink":a["ink"],"inkd":a["inkd"]} for a in APPS}
     data=json.dumps({"q":q,"apps":apps},ensure_ascii=False).replace("<","\\u003c")
     needle='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l4 12h-8z" fill="#E5383B"/><path d="M15 27l-4-12h8z" fill="#C5F04A"/><circle cx="15" cy="15" r="2.4" fill="#fff"/></svg>'
 
@@ -288,7 +311,7 @@ def quiz(l,b):
 <script type="application/json" id="qdata">'''+data+'''</script><script src="'''+b+'''quiz.js" defer></script><script src="'''+b+'''um.js" defer></script>'''
 
 def page(l):
-    t=T[l];b="" if l=="es" else "../"
+    t=T[l];b="" if l=="es" else "../";LP="" if l=="es" else l+"/";ADVL={"es":"Tu asesora","en":"Your advisor","pt":"Sua assessora"}[l];L3=lambda a,b,c:{"es":a,"en":b,"pt":c}[l]
     def A(app,k):return app[k][l]
     bands=""
     for i,a in enumerate(APPS):
@@ -301,8 +324,8 @@ def page(l):
 <div class="stats">{"".join(f'<div><b>{n}</b><span>{E(x[l])}</span></div>' for n,x in a["stats"])}</div>
 <ul class="str">{"".join(f'<li>{CHECK}<span>{E(s)}</span></li>' for s in A(a,"str"))}</ul>
 <div class="for"><b>{E(t["forw"])}:</b>{"".join(f'<span>{E(x)}</span>' for x in A(a,"for"))}</div>
-{(lambda d:f'<div class="adv"><img src="{b}{d["img"]}" alt="{E(d["name"])}" width="64" height="64"><div><span>{"Tu asesora" if l=="es" else "Your advisor"}</span><b>{E(d["name"])}</b><i>{E(d["role"][l])}</i><i>{E(d["cta"][l])}</i></div><a class="btn" href="{d["li"]}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>')(a["adv"]) if a.get("adv") else ""}
-<div class="links"><a class="btn p" href="{a["web"] if l=="es" else a["en"]}">{E(t["open"])} {E(a["name"])} {ARROW}</a><a class="btn" href="{a["en"] if l=="es" else a["web"]}" hreflang="{'en' if l=='es' else 'es'}">{E(t["english"])}</a><a class="btn" href="{a["claude"]}">{E(t["claude"])}</a><a class="btn" href="{a["gh"]}">{E(t["gh"])}</a></div>
+{(lambda d:f'<div class="adv"><img src="{b}{d["img"]}" alt="{E(d["name"])}" width="64" height="64"><div><span>{ADVL}</span><b>{E(d["name"])}</b><i>{E(d["role"][l])}</i><i>{E(d["cta"][l])}</i></div><a class="btn" href="{d["li"]}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>')(a["adv"]) if a.get("adv") else ""}
+<div class="links"><a class="btn p" href="{URL(a,l)}">{E(t["open"])} {E(a["name"])} {ARROW}</a><a class="btn" href="{a["web"] if l=="en" else a["en"]}" hreflang="{'es' if l=='en' else 'en'}">{E(t["english"])}</a><a class="btn" href="{a["claude"]}">{E(t["claude"])}</a><a class="btn" href="{a["gh"]}">{E(t["gh"])}</a></div>
 </div>
 <div class="pics" aria-hidden="true"><div class="blob" style="width:70%;aspect-ratio:1;left:15%;top:60px;background:radial-gradient(circle at 30% 30%,{a["a"]},{a["b"]});opacity:.9"></div><div class="ph a1"><img src="{s1}" alt="" width="585" height="1266"></div><div class="ph a2"><img src="{s2}" alt="" width="585" height="1266"></div></div>
 </div></section>'''
@@ -310,7 +333,7 @@ def page(l):
     rows="".join(f'<tr><td>{E(q)}</td>'+"".join(f'<td class="c">{"<span class=dot style=background:"+col[a["id"]]+">"+CHECK+"</span>" if w in (a["id"],"both","all") else "<span class=\"dot no\" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span>"}</td>' for a in APPS)+'</tr>' for q,w in t["rows"])
     head="".join(f'<th class="c"><a href="#{a["id"]}" style="text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:6px"><img src="{b}{a["icon"]}" alt="" width="36" height="36" style="border-radius:10px">{E(a["name"])}</a></th>' for a in APPS)
     feats="".join(f'<div class="feat"><span class="fi">{ic(FI[i])}</span><h3>{E(n)}</h3><p>{E(d)}</p></div>' for i,(n,d) in enumerate(t["feats"]))
-    ld={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"SoftwareApplication","position":i+1,"name":a["name"],"url":a["web"] if l=="es" else a["en"],"applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Carlos Gutiérrez","url":LI}} for i,a in enumerate(APPS)]}
+    ld={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"SoftwareApplication","position":i+1,"name":a["name"],"url":URL(a,l),"applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Carlos Gutiérrez","url":LI}} for i,a in enumerate(APPS)]}
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
 <head>
@@ -319,13 +342,13 @@ def page(l):
 <title>{E(t["title"])}</title>
 <meta name="description" content="{E(t["desc"])}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; base-uri 'self'; form-action 'none'; object-src 'none'">
-<link rel="canonical" href="{U}{'' if l=='es' else 'en/'}">
-<link rel="alternate" hreflang="es" href="{U}"><link rel="alternate" hreflang="en" href="{U}en/"><link rel="alternate" hreflang="x-default" href="{U}">
+<link rel="canonical" href="{U}{LP}">
+<link rel="alternate" hreflang="es" href="{U}"><link rel="alternate" hreflang="en" href="{U}en/"><link rel="alternate" hreflang="pt-BR" href="{U}pt/"><link rel="alternate" hreflang="x-default" href="{U}">
 <link rel="icon" href="{b}favicon.svg" type="image/svg+xml">
 <meta name="author" content="Carlos Gutiérrez">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Compass">
 <meta property="og:title" content="{E(t["title"])}"><meta property="og:description" content="{E(t["desc"])}">
-<meta property="og:url" content="{U}{'' if l=='es' else 'en/'}"><meta property="og:image" content="{U}og-{l}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:url" content="{U}{LP}"><meta property="og:image" content="{U}og-{l}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{U}og-{l}.png">
 <meta name="theme-color" content="#0b0b10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -335,15 +358,15 @@ def page(l):
 </head>
 <body>
 <header class="top"><div class="w"><a class="brand" href="#top" aria-label="Compass">{MARK} Compass</a>
-<nav class="nav" aria-label="{'Secciones' if l=='es' else 'Sections'}"><a href="#brujula">{E(t["nav"][0])}</a><a href="#apps">{E(t["nav"][1])}</a><a href="#cual">{E(t["nav"][2])}</a><a href="#sobre">{E(t["nav"][3])}</a></nav>
-<a class="lang" href="{t["otherhref"]}" hreflang="{'en' if l=='es' else 'es'}" lang="{'en' if l=='es' else 'es'}">{GLOBE}{t["other"]}</a></div></header>
+<nav class="nav" aria-label="{L3('Secciones','Sections','Seções')}"><a href="#brujula">{E(t["nav"][0])}</a><a href="#apps">{E(t["nav"][1])}</a><a href="#cual">{E(t["nav"][2])}</a><a href="#sobre">{E(t["nav"][3])}</a></nav>
+<div class="langs" role="group" aria-label="{L3('Idioma','Language','Idioma')}">{GLOBE}{"".join(f'<a class="lang" href="{b}{LN[k][1] or "./"}" hreflang="{"pt-BR" if k=="pt" else k}" lang="{"pt-BR" if k=="pt" else k}">{LN[k][0]}</a>' for k in ("es","en","pt") if k!=l)}</div></div></header>
 <main id="top">
 <section class="hero"><div class="w"><div>
 <p class="kick"><i style="background:#E5383B"></i><i style="background:#FFC629"></i><i style="background:#22D3EE"></i><i style="background:#C5F04A"></i>Carlos Gutiérrez · Data & UX Research</p>
 <h1>{E(t["h1"])}</h1><p class="sub">{E(t["sub"])}</p>
 <div class="ctas">{"".join(f'<a class="btn" href="#{a["id"]}"><img src="{b}{a["icon"]}" alt="" width="28" height="28">{E(a["name"])}</a>' for a in APPS)}</div></div>
 <div class="stage2" aria-hidden="true"><div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
-<div class="fan"><div class="ph2 p1"><img src="{b}img/rc-home-{l}.webp" alt="" width="585" height="1266"></div><div class="ph2 p3"><img src="{b}img/dc-home-{l}.webp" alt="" width="585" height="1266"></div><div class="ph2 p2"><img src="{b}img/sc-home-{l}.webp" alt="" width="585" height="1266"></div><div class="ph2 p4"><img src="{b}img/ec-home-{l}.webp" alt="" width="585" height="1266"></div></div>
+<div class="fan"><div class="ph2 p1"><img src="{b}{HOMEIMG("rc",l)}" alt="" width="585" height="1266"></div><div class="ph2 p3"><img src="{b}{HOMEIMG("dc",l)}" alt="" width="585" height="1266"></div><div class="ph2 p2"><img src="{b}{HOMEIMG("sc",l)}" alt="" width="585" height="1266"></div><div class="ph2 p4"><img src="{b}{HOMEIMG("ec",l)}" alt="" width="585" height="1266"></div></div>
 {"".join(f'<div class="gc {c}"><img src="{b}img/{ic}" alt="" width="34" height="34"><div><span>{E(k)}</span><b>{v}</b><i>{E(d)}</i></div></div>' for c,ic,k,v,d in t["cards"])}
 </div>
 </div></section>
@@ -353,16 +376,16 @@ def page(l):
 <div id="apps"></div>
 {bands}
 <section class="sec" id="cual"><div class="w"><div class="hd"><h2>{E(t["which"])}</h2><p>{E(t["whichsub"])}</p></div>
-<div style="overflow-x:auto;position:relative"><table class="tbl"><thead><tr><th><span style="position:absolute;left:-9999px">{'Necesidad' if l=='es' else 'Need'}</span></th>{head}</tr></thead><tbody>{rows}</tbody></table></div></div></section>
+<div style="overflow-x:auto;position:relative"><table class="tbl"><thead><tr><th><span style="position:absolute;left:-9999px">{L3('Necesidad','Need','Necessidade')}</span></th>{head}</tr></thead><tbody>{rows}</tbody></table></div></div></section>
 <section class="sec" style="background:var(--surf);padding-top:clamp(48px,6vw,80px)"><div class="w"><div class="hd"><h2>{E(t["common"])}</h2></div><div class="feats">{feats.replace('class="feat"','class="feat" style="background:var(--card)"')}</div>
 <div class="soon"><div><h3>{E(t["soon"])}</h3><p>{E(t["soontxt"])}</p></div><a class="btn p" href="{LI}">{E(t["soonbtn"])} {ARROW}</a></div></div></section>
 <section class="sec" id="sobre"><div class="w"><div class="about"><img src="{b}img/carlos.jpg" alt="Carlos Gutiérrez" width="140" height="140"><div><h2>{E(t["about"])}</h2><p>{E(t["abouttxt"])}</p><div class="links"><a class="btn p" href="{LI}">{E(t["li"])}</a><a class="btn" href="{PORT}">{E(t["port"])}</a></div></div></div></div></section>
 </main>
-<footer><div class="w"><span>{E(t["foot"])}</span><span>{" · ".join(f'<a href="{a["web"] if l=="es" else a["en"]}">{E(a["name"])}</a>' for a in APPS)}</span><label class="umopt"><input type="checkbox" data-anopt="1" checked> {E("Medición anónima de visitas, sin cookies" if l=="es" else "Anonymous visit measurement, no cookies")} <span id="umnote" class="umnote" aria-live="polite"></span></label></div></footer>
+<footer><div class="w"><span>{E(t["foot"])}</span><span>{" · ".join(f'<a href="{URL(a,l)}">{E(a["name"])}</a>' for a in APPS)}</span><label class="umopt"><input type="checkbox" data-anopt="1" checked> {E({"es":"Medición anónima de visitas, sin cookies","en":"Anonymous visit measurement, no cookies","pt":"Medição anônima de visitas, sem cookies"}[l])} <span id="umnote" class="umnote" aria-live="polite"></span></label></div></footer>
 {quiz(l,b)}
 </body></html>'''
 
-os.makedirs("en",exist_ok=True)
-open("quiz.js","w").write(QJS);open("um.js","w").write(open("/home/claude/um.js").read().replace("__APP__","hub").replace("__TITLE__","Compass · Carlos Gutiérrez"));open("index.html","w").write(page("es"));open("en/index.html","w").write(page("en"))
+os.makedirs("en",exist_ok=True);os.makedirs("pt",exist_ok=True)
+open("quiz.js","w").write(QJS);open("um.js","w").write(open("/home/claude/um.js").read().replace("__APP__","hub").replace("__TITLE__","Compass · Carlos Gutiérrez"));open("index.html","w").write(page("es"));open("en/index.html","w").write(page("en"));open("pt/index.html","w").write(page("pt"))
 open("favicon.svg","w").write(MARK.replace('width="36" height="36" ','xmlns="http://www.w3.org/2000/svg" ').replace("var(--bg)","#fff").replace('fill="currentColor"','fill="#0b0b10"'))
 print("ok")
