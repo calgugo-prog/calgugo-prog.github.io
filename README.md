@@ -19,4 +19,6 @@ Página que presenta las apps gratuitas de la familia Compass. / Landing page fo
 ### Sitio de Meridiano 24
 Textos en español, inglés y portugués en `meridiano24/gen.py`; estilos en `meridiano24/m24.css`. Corre `cd meridiano24 && python3 gen.py`.
 
+**Contacto / Contact:** meridianom24@gmail.com
+
 © 2026 Carlos Gutiérrez. Todos los derechos reservados. / All rights reserved.

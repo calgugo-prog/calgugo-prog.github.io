@@ -26,7 +26,9 @@ var cp=$("copy"),ct;
 function ok(){cp.textContent=D.copied;$("cst").textContent=D.copied;clearTimeout(ct);ct=setTimeout(function(){cp.textContent=D.copy;$("cst").textContent=""},2500)}
 function viejo(){var t=document.createElement("textarea");t.value=msg();t.className="sr";document.body.appendChild(t);t.select();try{if(document.execCommand("copy"))ok()}catch(e){}t.remove();cp.focus()}
 function copia(){if(navigator.clipboard)navigator.clipboard.writeText(msg()).then(ok,viejo);else viejo()}
-cp.addEventListener("click",copia);$("send").addEventListener("click",copia);
+cp.addEventListener("click",copia);
+var send=$("send");function carta(){send.href="mailto:"+D.mail+"?subject="+encodeURIComponent(D.subj)+"&body="+encodeURIComponent(msg().replace(/\n/g,"\r\n"))}
+all(".retos input").forEach(function(x){x.addEventListener("change",carta)});carta();
 /* una animación discreta por sección: corre al entrar y se vuelve a preparar al salir por completo */
 var calma=matchMedia("(prefers-reduced-motion:reduce)").matches,secs=all("main>section").slice(1),tocado=false,rq=0;
 ["pointerdown","keydown","input"].forEach(function(e){lat.addEventListener(e,function(x){if(x.isTrusted){tocado=true;cancelAnimationFrame(rq)}})});
