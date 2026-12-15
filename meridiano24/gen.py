@@ -13,7 +13,7 @@ SRC=["https://www.cbinsights.com/research/report/startup-failure-reasons-top/","
 E=html.escape
 svg=lambda n,a="":re.sub(r"<svg ","<svg "+a+" ",open(f"{ROOT}/i/{n}").read(),count=1)
 LANGS={"es":("Español",""),"en":("English","en/"),"pt":("Português","pt/")}
-PT_APPS={"strategy","execution"}
+PT_APPS={"strategy","execution","data"}
 def app(k,l):
     p={"es":"","en":"en/","pt":"pt/" if k in PT_APPS else "en/"}[l]
     return f"{HUB}{k}-compass/{p}"
