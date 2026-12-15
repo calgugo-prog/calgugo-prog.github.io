@@ -53,8 +53,8 @@ APPS = [
 ]
 
 T = {
- "es": dict(lang="es",title="Compass · Herramientas para decidir con evidencia · Carlos Gutiérrez",
-  desc="Apps gratuitas de Carlos Gutiérrez para decidir con evidencia: Strategy Compass (estrategia y mercado), Research Compass (personas), Data Compass (datos) y Execution Compass (ejecución). En español e inglés, instalables y privadas.",
+ "es": dict(lang="es",title="Compass by Meridiano 24 · Herramientas para decidir con evidencia",
+  desc="Apps gratuitas de Meridiano 24 para decidir con evidencia: Strategy Compass (estrategia y mercado), Research Compass (personas), Data Compass (datos) y Execution Compass (ejecución). En español e inglés, instalables y privadas.",
   nav=["La brújula","Apps","¿Cuál uso?","Sobre mí"],other="English",otherhref="en/",
   h1="Herramientas para decidir con evidencia",
   sub="Una familia de apps gratuitas que funciona como una brújula: elige el rumbo, entiende a las personas, lee los datos y llévalo a la práctica. Te dicen qué hacer, cómo hacerlo y en qué fijarte para no engañarte.",
@@ -67,8 +67,8 @@ T = {
   about="Sobre mí",abouttxt="Soy científico social (Ciencia Política y Sociología) y Data & UX Research Lead. Llevo más de 8 años convirtiendo datos cuantitativos e insights cualitativos en decisiones de producto y de negocio en seguros, fintech, salud, retail y servicios B2B. Creo estas apps para que más equipos decidan con evidencia.",
   li="LinkedIn",port="Portafolio",foot="© 2026 Carlos Gutiérrez. Todos los derechos reservados.",
   shotalt="Captura de pantalla de"),
- "en": dict(lang="en",title="Compass · Tools to decide with evidence · Carlos Gutiérrez",
-  desc="Free apps by Carlos Gutiérrez to decide with evidence: Strategy Compass (strategy and market), Research Compass (people), Data Compass (data) and Execution Compass (execution). In English and Spanish, installable and private.",
+ "en": dict(lang="en",title="Compass by Meridiano 24 · Tools to decide with evidence",
+  desc="Free apps by Meridiano 24 to decide with evidence: Strategy Compass (strategy and market), Research Compass (people), Data Compass (data) and Execution Compass (execution). In English and Spanish, installable and private.",
   nav=["The compass","Apps","Which one?","About me"],other="Español",otherhref="../",
   h1="Tools to decide with evidence",
   sub="A family of free apps that works like a compass: set the direction, understand people, read the data and put it into practice. They tell you what to do, how to do it and what to watch so you don't fool yourself.",
@@ -83,8 +83,8 @@ T = {
   shotalt="Screenshot of"),
 }
 
-# ---- portugués (pt-BR): se traduce a partir del español con /home/claude/i18n/hub_pt.json ----
-PTM=json.load(open('/home/claude/i18n/hub_pt.json'))
+# ---- portugués (pt-BR): se traduce a partir del español con i18n/hub_pt.json ----
+PTM=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'i18n/hub_pt.json'),encoding='utf-8'))
 PT_APPS={"ec","sc"}  # apps que ya tienen versión en portugués; las demás enlazan a su versión en inglés
 def _tr(x):
     if isinstance(x,str): return PTM.get(x,x)
@@ -255,6 +255,14 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @keyframes fl{0%,100%{translate:0 0}50%{translate:0 -8px}}@keyframes flc{0%,100%{translate:0 0}50%{translate:0 -6px}}
 @media(max-width:600px){.c2,.c4{display:none}.stage2{border-radius:28px}.gc{padding:8px 10px 8px 8px;border-radius:14px}.gc img{width:26px;height:26px}.gc b{font-size:18px}.gc span,.gc i{font-size:10.5px}.ph2{border-width:4px;border-radius:20px}}
 :focus-visible{outline:3px solid #2F5BFF;outline-offset:3px}
+/* Compass by Meridiano 24 */
+.brand span{display:grid;line-height:1.1}.brand small{font:600 12.5px/1.2 Inter,sans-serif;letter-spacing:0;color:var(--mute)}
+.lock{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 22px;font:700 clamp(24px,2.6vw,32px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}.lock a{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-weight:600;border-bottom:2px solid transparent}.lock a:hover{border-color:#E5401E}
+.m24l{display:block;width:auto;height:27px;overflow:visible}.lock .m24l{view-transition-name:m24}
+.m24{background:#121212;color:#BDB8AD;padding:clamp(64px,8vw,120px) 0;background-image:linear-gradient(rgb(243 239 230/.055) 1px,transparent 1px),linear-gradient(90deg,rgb(243 239 230/.055) 1px,transparent 1px);background-size:80px 80px;background-position:center top}
+.m24 .m24l{height:auto;width:min(420px,100%);color:#F3EFE6;margin-bottom:44px}.m24 h2{color:#F3EFE6;max-width:18ch}.m24 p{font-size:clamp(18px,1.6vw,21px);margin-top:18px;max-width:56ch}
+.m24 .btn{background:transparent;color:#F3EFE6;border-color:#6E6A62;border-radius:0}.m24 .btn:hover{border-color:#F3EFE6}.m24 .btn.p{background:#E5401E;border-color:#E5401E;color:#121212}.m24 .btn.p:hover{background:#F3EFE6;border-color:#F3EFE6}
+@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 '''
 
 def compass_svg(l,b,t):
@@ -310,8 +318,15 @@ def quiz(l,b):
 <div class="qov" id="qov" hidden><div class="qbox" role="dialog" aria-modal="true" aria-labelledby="qtt"><div class="qhd"><button class="qx" type="button" data-q="close" aria-label="{E(q["close"])}">×</button><span style="font-size:13px;font-weight:700;color:#C5F04A">Compass</span><h2 id="qtt">{E(q["title"])}</h2><p>{E(q["sub"])}</p><div class="qprog" id="qprog"></div></div><div class="qbd" id="qbd" aria-live="polite"></div></div></div>
 <script type="application/json" id="qdata">'''+data+'''</script><script src="'''+b+'''quiz.js" defer></script><script src="'''+b+'''um.js" defer></script>'''
 
+# ---- Meridiano 24: la consultoría que firma la familia Compass ----
+_lg=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"meridiano24/i/logo-papel.svg")).read()
+M24LOGO=_lg.replace("#F3EFE6","currentColor").replace("<svg ",'<svg class="m24l" role="img" aria-label="Meridiano 24" ',1)
+M24T={"es":("Detrás de Compass está Meridiano 24","Somos la consultoría que une investigación, estrategia y ejecución. Compass es nuestro método convertido en herramienta: úsala por tu cuenta, o trabajemos juntos cuando la decisión pese más.","Conocer Meridiano 24","Cuéntanos tu reto"),
+"en":("Behind Compass is Meridiano 24","We are the consultancy that brings research, strategy and execution together. Compass is our method turned into a tool: use it on your own, or work with us when the decision weighs more.","Meet Meridiano 24","Tell us your challenge"),
+"pt":("Por trás do Compass está a Meridiano 24","Somos a consultoria que une pesquisa, estratégia e execução. O Compass é nosso método transformado em ferramenta: use por conta própria, ou trabalhe conosco quando a decisão pesar mais.","Conhecer a Meridiano 24","Conte seu desafio")}
+
 def page(l):
-    t=T[l];b="" if l=="es" else "../";LP="" if l=="es" else l+"/";ADVL={"es":"Tu asesora","en":"Your advisor","pt":"Sua assessora"}[l];L3=lambda a,b,c:{"es":a,"en":b,"pt":c}[l]
+    t=T[l];b="" if l=="es" else "../";M24=b+"meridiano24/"+LN[l][1];m=M24T[l];LP="" if l=="es" else l+"/";ADVL={"es":"Tu asesora","en":"Your advisor","pt":"Sua assessora"}[l];L3=lambda a,b,c:{"es":a,"en":b,"pt":c}[l]
     def A(app,k):return app[k][l]
     bands=""
     for i,a in enumerate(APPS):
@@ -333,7 +348,7 @@ def page(l):
     rows="".join(f'<tr><td>{E(q)}</td>'+"".join(f'<td class="c">{"<span class=dot style=background:"+col[a["id"]]+">"+CHECK+"</span>" if w in (a["id"],"both","all") else "<span class=\"dot no\" aria-hidden=true>–</span><span style=position:absolute;left:-9999px>No</span>"}</td>' for a in APPS)+'</tr>' for q,w in t["rows"])
     head="".join(f'<th class="c"><a href="#{a["id"]}" style="text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:6px"><img src="{b}{a["icon"]}" alt="" width="36" height="36" style="border-radius:10px">{E(a["name"])}</a></th>' for a in APPS)
     feats="".join(f'<div class="feat"><span class="fi">{ic(FI[i])}</span><h3>{E(n)}</h3><p>{E(d)}</p></div>' for i,(n,d) in enumerate(t["feats"]))
-    ld={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"SoftwareApplication","position":i+1,"name":a["name"],"url":URL(a,l),"applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Carlos Gutiérrez","url":LI}} for i,a in enumerate(APPS)]}
+    ld={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"SoftwareApplication","position":i+1,"name":a["name"],"url":URL(a,l),"applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Carlos Gutiérrez","url":LI},"publisher":{"@type":"Organization","name":"Meridiano 24","url":U+"meridiano24/"}} for i,a in enumerate(APPS)]}
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
 <head>
@@ -346,7 +361,7 @@ def page(l):
 <link rel="alternate" hreflang="es" href="{U}"><link rel="alternate" hreflang="en" href="{U}en/"><link rel="alternate" hreflang="pt-BR" href="{U}pt/"><link rel="alternate" hreflang="x-default" href="{U}">
 <link rel="icon" href="{b}favicon.svg" type="image/svg+xml">
 <meta name="author" content="Carlos Gutiérrez">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Compass">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Compass by Meridiano 24">
 <meta property="og:title" content="{E(t["title"])}"><meta property="og:description" content="{E(t["desc"])}">
 <meta property="og:url" content="{U}{LP}"><meta property="og:image" content="{U}og-{l}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{U}og-{l}.png">
@@ -357,12 +372,13 @@ def page(l):
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><div class="w"><a class="brand" href="#top" aria-label="Compass">{MARK} Compass</a>
-<nav class="nav" aria-label="{L3('Secciones','Sections','Seções')}"><a href="#brujula">{E(t["nav"][0])}</a><a href="#apps">{E(t["nav"][1])}</a><a href="#cual">{E(t["nav"][2])}</a><a href="#sobre">{E(t["nav"][3])}</a></nav>
+<header class="top"><div class="w"><a class="brand" href="#top" aria-label="Compass by Meridiano 24">{MARK}<span>Compass<small>by Meridiano 24</small></span></a>
+<nav class="nav" aria-label="{L3('Secciones','Sections','Seções')}"><a href="#brujula">{E(t["nav"][0])}</a><a href="#apps">{E(t["nav"][1])}</a><a href="#cual">{E(t["nav"][2])}</a><a href="#meridiano">Meridiano 24</a><a href="#sobre">{E(t["nav"][3])}</a></nav>
 <div class="langs" role="group" aria-label="{L3('Idioma','Language','Idioma')}">{GLOBE}{"".join(f'<a class="lang" href="{b}{LN[k][1] or "./"}" hreflang="{"pt-BR" if k=="pt" else k}" lang="{"pt-BR" if k=="pt" else k}">{LN[k][0]}</a>' for k in ("es","en","pt") if k!=l)}</div></div></header>
 <main id="top">
 <section class="hero"><div class="w"><div>
-<p class="kick"><i style="background:#E5383B"></i><i style="background:#FFC629"></i><i style="background:#22D3EE"></i><i style="background:#C5F04A"></i>Carlos Gutiérrez · Data & UX Research</p>
+<p class="kick"><i style="background:#E5383B"></i><i style="background:#FFC629"></i><i style="background:#22D3EE"></i><i style="background:#C5F04A"></i></p>
+<p class="lock"><b>Compass</b> <a href="{M24}">by {M24LOGO}</a></p>
 <h1>{E(t["h1"])}</h1><p class="sub">{E(t["sub"])}</p>
 <div class="ctas">{"".join(f'<a class="btn" href="#{a["id"]}"><img src="{b}{a["icon"]}" alt="" width="28" height="28">{E(a["name"])}</a>' for a in APPS)}</div></div>
 <div class="stage2" aria-hidden="true"><div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
@@ -379,13 +395,14 @@ def page(l):
 <div style="overflow-x:auto;position:relative"><table class="tbl"><thead><tr><th><span style="position:absolute;left:-9999px">{L3('Necesidad','Need','Necessidade')}</span></th>{head}</tr></thead><tbody>{rows}</tbody></table></div></div></section>
 <section class="sec" style="background:var(--surf);padding-top:clamp(48px,6vw,80px)"><div class="w"><div class="hd"><h2>{E(t["common"])}</h2></div><div class="feats">{feats.replace('class="feat"','class="feat" style="background:var(--card)"')}</div>
 <div class="soon"><div><h3>{E(t["soon"])}</h3><p>{E(t["soontxt"])}</p></div><a class="btn p" href="{LI}">{E(t["soonbtn"])} {ARROW}</a></div></div></section>
+<section class="m24" id="meridiano"><div class="w"><div>{M24LOGO}<h2>{E(m[0])}</h2><p>{E(m[1])}</p><div class="links"><a class="btn p" href="{M24}">{E(m[2])}</a><a class="btn" href="{M24}#contacto">{E(m[3])}</a></div></div></div></section>
 <section class="sec" id="sobre"><div class="w"><div class="about"><img src="{b}img/carlos.jpg" alt="Carlos Gutiérrez" width="140" height="140"><div><h2>{E(t["about"])}</h2><p>{E(t["abouttxt"])}</p><div class="links"><a class="btn p" href="{LI}">{E(t["li"])}</a><a class="btn" href="{PORT}">{E(t["port"])}</a></div></div></div></div></section>
 </main>
-<footer><div class="w"><span>{E(t["foot"])}</span><span>{" · ".join(f'<a href="{URL(a,l)}">{E(a["name"])}</a>' for a in APPS)}</span><label class="umopt"><input type="checkbox" data-anopt="1" checked> {E({"es":"Medición anónima de visitas, sin cookies","en":"Anonymous visit measurement, no cookies","pt":"Medição anônima de visitas, sem cookies"}[l])} <span id="umnote" class="umnote" aria-live="polite"></span></label></div></footer>
+<footer><div class="w"><span><a href="{M24}">Compass by Meridiano 24</a> · {E(t["foot"])}</span><span>{" · ".join(f'<a href="{URL(a,l)}">{E(a["name"])}</a>' for a in APPS)}</span><label class="umopt"><input type="checkbox" data-anopt="1" checked> {E({"es":"Medición anónima de visitas, sin cookies","en":"Anonymous visit measurement, no cookies","pt":"Medição anônima de visitas, sem cookies"}[l])} <span id="umnote" class="umnote" aria-live="polite"></span></label></div></footer>
 {quiz(l,b)}
 </body></html>'''
 
 os.makedirs("en",exist_ok=True);os.makedirs("pt",exist_ok=True)
-open("quiz.js","w").write(QJS);open("um.js","w").write(open("/home/claude/um.js").read().replace("__APP__","hub").replace("__TITLE__","Compass · Carlos Gutiérrez"));open("index.html","w").write(page("es"));open("en/index.html","w").write(page("en"));open("pt/index.html","w").write(page("pt"))
+open("quiz.js","w").write(QJS);open("index.html","w").write(page("es"));open("en/index.html","w").write(page("en"));open("pt/index.html","w").write(page("pt"))
 open("favicon.svg","w").write(MARK.replace('width="36" height="36" ','xmlns="http://www.w3.org/2000/svg" ').replace("var(--bg)","#fff").replace('fill="currentColor"','fill="#0b0b10"'))
 print("ok")
