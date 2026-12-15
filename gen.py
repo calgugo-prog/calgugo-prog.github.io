@@ -256,12 +256,12 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media(max-width:600px){.c2,.c4{display:none}.stage2{border-radius:28px}.gc{padding:8px 10px 8px 8px;border-radius:14px}.gc img{width:26px;height:26px}.gc b{font-size:18px}.gc span,.gc i{font-size:10.5px}.ph2{border-width:4px;border-radius:20px}}
 :focus-visible{outline:3px solid #2F5BFF;outline-offset:3px}
 /* Compass by Meridiano 24 */
-.brand{flex:none;gap:12px}.bl{display:grid;gap:4px}.bl a{text-decoration:none;display:inline-flex;align-items:flex-end;line-height:1}.bm{position:relative;gap:7px;font:600 15px/1 Inter,sans-serif;letter-spacing:0}.bm::after{content:"";position:absolute;inset:-4px -8px -12px}.bm>*{flex:none}.bm:hover span{text-decoration:underline;text-underline-offset:3px}
-.bm .m24l{height:20px}.m24s{display:none;width:auto;height:14px;overflow:visible}.nav a,.langs .lang{white-space:nowrap;flex:none}.langs{flex:none}
-@media(max-width:1239px){.nav a{padding:10px 9px}.bm .m24l{display:none}.m24s{display:block}.bm{font-size:13px;gap:6px}}
-@media(max-width:1060px){.nav{display:none}}
-@media(max-width:430px){.top .w{gap:8px}.brand{gap:9px}.m24s{height:13px}.langs{gap:4px}.langs .lang{padding:8px 9px}}
-@media(max-width:380px){.top .w{gap:6px;padding:0 14px}.brand{gap:8px}.brand>svg{width:30px;height:30px}.m24s{height:11px}.bm{font-size:12px;gap:4px}.langs{gap:4px}.langs .lang{padding:8px 7px;font-size:12px}}
+.brand{flex:none;gap:12px}.bl{display:flex;align-items:center;gap:8px}.bl a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;line-height:1}.bm{gap:8px;font-weight:600}.bm span{color:var(--mute)}.bm:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.m24s{flex:none;display:block;width:auto;height:30px;overflow:visible}.nav a,.langs .lang{white-space:nowrap;flex:none}.langs{flex:none}
+@media(max-width:1130px){.nav a{padding:10px 9px}}@media(max-width:1070px){.nav{display:none}}
+@media(max-width:430px){.top .w{gap:8px}.brand{gap:8px;font-size:18px}.bl,.bm{gap:6px}.m24s{height:26px}.langs{gap:4px}.langs .lang{padding:8px 9px}}
+@media(max-width:400px){.top .w{gap:6px;padding:0 14px}.brand{font-size:16px;gap:7px}.brand>svg{width:30px;height:30px}.bl,.bm{gap:5px}.m24s{height:23px}.langs .lang{padding:8px 7px;font-size:12px}}
+@media(max-width:350px){.brand>svg{display:none}}
 .lock{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 22px;font:700 clamp(24px,2.6vw,32px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}.lock a{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-weight:600;border-bottom:2px solid transparent}.lock a:hover{border-color:#E5401E}
 .m24l{display:block;width:auto;height:27px;overflow:visible}.lock .m24l{view-transition-name:m24}
 .m24{background:#121212;color:#BDB8AD;padding:clamp(64px,8vw,120px) 0;background-image:linear-gradient(rgb(243 239 230/.055) 1px,transparent 1px),linear-gradient(90deg,rgb(243 239 230/.055) 1px,transparent 1px);background-size:80px 80px;background-position:center top}
@@ -326,7 +326,7 @@ def quiz(l,b):
 # ---- Meridiano 24: la consultoría que firma la familia Compass ----
 _lg=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"meridiano24/i/logo-papel.svg")).read()
 M24LOGO=_lg.replace("#F3EFE6","currentColor").replace("<svg ",'<svg class="m24l" role="img" aria-label="Meridiano 24" ',1)
-M24MINI=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"meridiano24/i/compacto-papel.svg")).read().replace("#F3EFE6","currentColor").replace("<svg ",'<svg class="m24s" aria-hidden="true" ',1)
+M24MONO=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"meridiano24/i/mono-papel.svg")).read().replace("#F3EFE6","currentColor").replace("<svg ",'<svg class="m24s" aria-hidden="true" ',1)
 M24T={"es":("Detrás de Compass está Meridiano 24","Somos la consultoría que une investigación, estrategia y ejecución. Compass es nuestro método convertido en herramienta: úsala por tu cuenta, o trabajemos juntos cuando la decisión pese más.","Conocer Meridiano 24","Cuéntanos tu reto"),
 "en":("Behind Compass is Meridiano 24","We are the consultancy that brings research, strategy and execution together. Compass is our method turned into a tool: use it on your own, or work with us when the decision weighs more.","Meet Meridiano 24","Tell us your challenge"),
 "pt":("Por trás do Compass está a Meridiano 24","Somos a consultoria que une pesquisa, estratégia e execução. O Compass é nosso método transformado em ferramenta: use por conta própria, ou trabalhe conosco quando a decisão pesar mais.","Conhecer a Meridiano 24","Conte seu desafio")}
@@ -378,7 +378,7 @@ def page(l):
 <style>{CSS}</style>
 </head>
 <body>
-<header class="top"><div class="w"><div class="brand">{MARK}<div class="bl"><a href="#top">Compass</a><a class="bm" href="{M24}" aria-label="by Meridiano 24"><span>by</span>{M24LOGO}{M24MINI}</a></div></div>
+<header class="top"><div class="w"><div class="brand">{MARK}<div class="bl"><a href="#top">Compass</a><a class="bm" href="{M24}" aria-label="by Meridiano 24"><span>by</span>{M24MONO}</a></div></div>
 <nav class="nav" aria-label="{L3('Secciones','Sections','Seções')}"><a href="#brujula">{E(t["nav"][0])}</a><a href="#apps">{E(t["nav"][1])}</a><a href="#cual">{E(t["nav"][2])}</a><a href="#meridiano">Meridiano 24</a><a href="#sobre">{E(t["nav"][3])}</a></nav>
 <div class="langs" role="group" aria-label="{L3('Idioma','Language','Idioma')}">{GLOBE}{"".join(f'<a class="lang" href="{b}{LN[k][1] or "./"}" hreflang="{"pt-BR" if k=="pt" else k}" lang="{"pt-BR" if k=="pt" else k}">{LN[k][0]}</a>' for k in ("es","en","pt") if k!=l)}</div></div></header>
 <main id="top">
