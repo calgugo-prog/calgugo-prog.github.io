@@ -27,4 +27,14 @@ function ok(){cp.textContent=D.copied;$("cst").textContent=D.copied;clearTimeout
 function viejo(){var t=document.createElement("textarea");t.value=msg();t.className="sr";document.body.appendChild(t);t.select();try{if(document.execCommand("copy"))ok()}catch(e){}t.remove();cp.focus()}
 function copia(){if(navigator.clipboard)navigator.clipboard.writeText(msg()).then(ok,viejo);else viejo()}
 cp.addEventListener("click",copia);$("send").addEventListener("click",copia);
+/* una animación discreta por sección: corre al entrar y se vuelve a preparar al salir por completo */
+var calma=matchMedia("(prefers-reduced-motion:reduce)").matches,secs=all("main>section").slice(1),tocado=false,rq=0;
+["pointerdown","keydown","input"].forEach(function(e){lat.addEventListener(e,function(x){if(x.isTrusted){tocado=true;cancelAnimationFrame(rq)}})});
+function demo(){if(tocado)return;var t0=0,p=[[0,50],[900,16],[2100,82],[3000,50]];(function f(t){if(tocado)return;t0=t0||t;var d=t-t0,i=1;if(d>=3000){lat.value=50;read(false);return}
+ while(d>p[i][0])i++;var a=p[i-1],b=p[i],k=(d-a[0])/(b[0]-a[0]);k=k*k*(3-2*k);lat.value=Math.round(a[1]+(b[1]-a[1])*k);read(false);rq=requestAnimationFrame(f)})(performance.now())}
+function cuenta(b,q){var full=b.dataset.n||(b.dataset.n=b.textContent),m=full.match(/\d+(?!.*\d)/),n=+m[0],t0=0;b.style.minWidth=b.offsetWidth+"px";b.style.display="inline-block";
+ (function f(t){t0=t0||t;var k=Math.min(1,Math.max(0,(t-t0-q)/1100));k=1-Math.pow(1-k,3);b.textContent=full.slice(0,m.index)+Math.round(n*k)+full.slice(m.index+m[0].length);if(k<1)requestAnimationFrame(f);else b.textContent=full})(performance.now())}
+function entra(s){s.classList.add("in");if(s.id==="evidencia")setTimeout(demo,350);if(s.classList.contains("cost")&&!s.dataset.v){s.dataset.v=1;all("li b",s).forEach(function(b,i){cuenta(b,i*180)})}}
+if(calma||!("IntersectionObserver" in window))secs.forEach(function(s){s.classList.add("in")});
+else{var mira=new IntersectionObserver(function(l){l.forEach(function(e){var s=e.target,alto=e.intersectionRect.height;if(!s.classList.contains("in")&&(e.intersectionRatio>.34||alto>innerHeight*.42))entra(s);else if(!e.isIntersecting)s.classList.remove("in")})},{threshold:[0,.1,.2,.35,.5,.7]});secs.forEach(function(s){mira.observe(s)})}
 })();
