@@ -24,7 +24,7 @@ T={
  skip="Ir al contenido",nav=[("somos","Meridiano 24"),("metodo","Cómo trabajamos"),("direcciones","Servicios y Compass"),("nosotros","Nosotros")],talk="Cuéntanos tu reto",menu="Secciones",langl="Idioma",
  h1a="Decisiones",h1b="con",h1c="norte.",sub="Investigamos lo que viven tus clientes, tus equipos y tus datos. Lo convertimos en prioridades y te acompañamos hasta medir el valor.",
  cta2="¿Decides con evidencia?",foot1="Consultoría en estrategia, investigación y ejecución, donde esté tu organización.",
- qh="¿Cuánto de lo que sabes de tus clientes es evidencia, y cuánto es supuesto?",qp="Mueve el punto hasta donde crees que está tu organización.",qa="Todo es supuesto",qb="Todo es evidencia",qlab="Qué parte es evidencia",qnote="No es un diagnóstico: es una buena primera pregunta para tu comité.",qstart="Empieza con",
+ qh="¿Cuánto de lo que sabes de tus clientes es evidencia, y cuánto es supuesto?",qp="Mueve el punto hasta donde crees que está tu organización.",qa="Todo es supuesto",qb="Todo es evidencia",qlab="Qué parte es evidencia",qnote="Esto es una percepción. ¿Quieres medirla?",qdiag="Haz el Diagnóstico Meridiano: 10 minutos, gratis",dnav="Diagnóstico",dstart="¿No sabes por dónde empezar? Haz el Diagnóstico Meridiano y envíanoslo: llegamos a la conversación con contexto.",qstart="Empieza con",
  lv=[("Navegan de memoria","Casi todo descansa en la experiencia de unas cuantas personas. Elige la decisión más cara del trimestre y, antes de tomarla, habla con quienes la van a vivir.","research"),
      ("Hay señales sueltas","Tienen encuestas y reportes, pero pocos cambian una decisión. Antes de pedir otro estudio, reúne lo que ya saben y marca los huecos.","data"),
      ("El rumbo se ve","Conocen a sus clientes. El riesgo ahora es querer hacerlo todo: pongan criterios claros y decidan también qué no harán.","strategy"),
@@ -59,7 +59,7 @@ T={
  skip="Skip to content",nav=[("somos","Meridiano 24"),("metodo","How we work"),("direcciones","Services and Compass"),("nosotros","About us")],talk="Tell us your challenge",menu="Sections",langl="Language",
  h1a="Decisions",h1b="with a",h1c="true north.",sub="We research what your customers, your teams and your data are going through. We turn it into priorities and stay with you until the value is measured.",
  cta2="Do you decide with evidence?",foot1="Strategy, research and execution consulting, wherever your organization is.",
- qh="How much of what you know about your customers is evidence, and how much is assumption?",qp="Move the dot to where you think your organization stands.",qa="All assumption",qb="All evidence",qlab="Share that is evidence",qnote="It isn't a diagnosis. It's a good first question for your leadership team.",qstart="Start with",
+ qh="How much of what you know about your customers is evidence, and how much is assumption?",qp="Move the dot to where you think your organization stands.",qa="All assumption",qb="All evidence",qlab="Share that is evidence",qnote="This is a perception. Want to measure it?",qdiag="Take the Meridiano Diagnostic: 10 minutes, free",dnav="Diagnostic",dstart="Not sure where to start? Take the Meridiano Diagnostic and send it to us: we'll come to the conversation with context.",qstart="Start with",
  lv=[("Navigating from memory","Almost everything rests on the experience of a few people. Pick the most expensive decision of the quarter and, before making it, talk to those who will live with it.","research"),
      ("Scattered signals","You have surveys and reports, but few of them change a decision. Before ordering another study, gather what you already know and mark the gaps.","data"),
      ("The course is visible","You know your customers. The risk now is wanting to do everything: set clear criteria and decide what you won't do, too.","strategy"),
@@ -94,7 +94,7 @@ T={
  skip="Ir para o conteúdo",nav=[("somos","Meridiano 24"),("metodo","Como trabalhamos"),("direcciones","Serviços e Compass"),("nosotros","Sobre nós")],talk="Conte seu desafio",menu="Seções",langl="Idioma",
  h1a="Decisões",h1b="com",h1c="norte.",sub="Pesquisamos o que vivem seus clientes, suas equipes e seus dados. Transformamos isso em prioridades e acompanhamos você até medir o valor.",
  cta2="Você decide com evidência?",foot1="Consultoria em estratégia, pesquisa e execução, onde quer que sua organização esteja.",
- qh="Quanto do que você sabe sobre seus clientes é evidência, e quanto é suposição?",qp="Mova o ponto até onde você acha que sua organização está.",qa="Tudo é suposição",qb="Tudo é evidência",qlab="Que parte é evidência",qnote="Não é um diagnóstico: é uma boa primeira pergunta para a sua diretoria.",qstart="Comece com",
+ qh="Quanto do que você sabe sobre seus clientes é evidência, e quanto é suposição?",qp="Mova o ponto até onde você acha que sua organização está.",qa="Tudo é suposição",qb="Tudo é evidência",qlab="Que parte é evidência",qnote="Isto é uma percepção. Quer medi-la?",qdiag="Faça o Diagnóstico Meridiano: 10 minutos, grátis",dnav="Diagnóstico",dstart="Não sabe por onde começar? Faça o Diagnóstico Meridiano e envie para nós: chegamos à conversa com contexto.",qstart="Comece com",
  lv=[("Navegam de memória","Quase tudo depende da experiência de poucas pessoas. Escolha a decisão mais cara do trimestre e, antes de tomá-la, converse com quem vai vivê-la.","research"),
      ("Há sinais soltos","Vocês têm pesquisas e relatórios, mas poucos mudam uma decisão. Antes de pedir outro estudo, reúna o que já sabem e marque as lacunas.","data"),
      ("O rumo aparece","Vocês conhecem seus clientes. O risco agora é querer fazer tudo: definam critérios claros e decidam também o que não farão.","strategy"),
@@ -139,7 +139,7 @@ def sym(cls="",dot="",extra=""):
 def page(l):
     t=T[l]; li=LIT[l]; b="" if l=="es" else "../"; hub=b+"../"+LANGS[l][1]; ev="en" if l=="pt" else l; url=U+LANGS[l][1]
     ext='target="_blank" rel="noopener noreferrer"'
-    nav="".join(f'<a href="#{i}">{E(n)}</a>' for i,n in t["nav"])
+    nav="".join(f'<a href="#{i}">{E(n)}</a>' for i,n in t["nav"])+f'<a href="{b}diagnostico/{LANGS[l][1]}">{E(t["dnav"])}</a>'
     langs="".join(f'<a href="{(b+LANGS[k][1]) or "./"}" hreflang="{T[k]["lang"]}" lang="{T[k]["lang"]}" aria-label="{LANGS[k][0]}"{" aria-current=true" if k==l else ""}>{k.upper()}</a>' for k in LANGS)
     cost="".join(f'<li><b>{E(n)}</b><div><p>{E(x)}</p><a href="{SRC[i]}" {ext}>{E(t["src"])} {E(s)}</a></div></li>' for i,(n,x,s) in enumerate(t["cost"]))
     steps="".join(f'<li><h3>{E(n)}</h3><p>{E(x)}</p><p class="keep"><span>{E(t["keep"])}</span>{E(k)}</p></li>' for n,x,k in t["steps"])
@@ -181,7 +181,7 @@ def page(l):
 
 <section class="ask mist" id="evidencia"><div class="w"><div><h2>{E(t["qh"])}</h2><p class="lead" id="qp">{E(t["qp"])}</p>
 <div class="rng"><input type="range" id="lat" min="0" max="100" step="1" value="50" aria-label="{E(t["qlab"])}" aria-describedby="qp"><div class="ends"><span>{E(t["qa"])}</span><span>{E(t["qb"])}</span></div></div></div>
-<div class="read"><div class="inst">{sym("inst-s",'id="pt"')}<output for="lat" id="pct">50%</output></div><div id="res"><h3></h3><p></p><a class="tool" href="#"><img alt="" width="56" height="56" src="{b}../img/sc-icon.png"><span><small>{E(t["qstart"])}</small><b></b></span></a></div><p class="sr" id="live" aria-live="polite"></p><p class="note">{E(t["qnote"])}</p></div></div></section>
+<div class="read"><div class="inst">{sym("inst-s",'id="pt"')}<output for="lat" id="pct">50%</output></div><div id="res"><h3></h3><p></p><a class="tool" href="#"><img alt="" width="56" height="56" src="{b}../img/sc-icon.png"><span><small>{E(t["qstart"])}</small><b></b></span></a></div><p class="sr" id="live" aria-live="polite"></p><p class="note">{E(t["qnote"])} <a id="todiag" href="{b}diagnostico/{LANGS[l][1]}">{E(t["qdiag"])}</a></p></div></div></section>
 
 <section class="cost"><div class="w"><div class="hd"><h2>{E(t["ch"])}</h2><p class="lead">{E(t["cp"])}</p></div><ul>{cost}</ul></div></section>
 
@@ -202,7 +202,7 @@ def page(l):
 
 <section class="talk dark" id="contacto"><div class="w"><div class="hd"><h2>{E(t["th"])}</h2><p class="lead">{E(t["tp"])}</p></div><div class="retos">{retos}</div>
 <div class="acts"><a class="btn" id="send" href="mailto:{MAIL}">{E(t["send"])}</a><button class="btn o" id="copy" type="button">{E(t["copy"])}</button><span class="sr" id="cst" aria-live="polite"></span></div>
-<p class="or"><a href="mailto:{MAIL}">{MAIL}</a><br>{E(t["orli"])} <a href="{LI_M}" {ext}>Meridiano 24</a>, <a href="{LI_J}" {ext}>Johana Mora Fonseca</a>, <a href="{LI_C}" {ext}>Carlos Gutiérrez</a></p></div></section>
+<p class="dstart"><a href="{b}diagnostico/{LANGS[l][1]}">{E(t["dstart"])}</a></p><p class="or"><a href="mailto:{MAIL}">{MAIL}</a><br>{E(t["orli"])} <a href="{LI_M}" {ext}>Meridiano 24</a>, <a href="{LI_J}" {ext}>Johana Mora Fonseca</a>, <a href="{LI_C}" {ext}>Carlos Gutiérrez</a></p></div></section>
 </main>
 <footer class="dark"><div class="w">{svg("logo-papel.svg",'class="fl" aria-hidden="true"')}<p>{E(t["made"])} <a href="{hub}">Compass by Meridiano 24</a></p><p><a href="mailto:{MAIL}">{MAIL}</a></p><p><a class="fli" href="{LI_M}" {ext}>{LIG}LinkedIn</a></p><p>© 2026 Meridiano 24. {E(t["rights"])}</p><label class="an"><input type="checkbox" data-anopt="1" checked> {E(t["an"])} <span id="umnote" aria-live="polite"></span></label></div></footer>
 <script type="application/json" id="d">{data}</script><script src="{b}m24.js" defer></script><script src="{b}um.js" defer></script>

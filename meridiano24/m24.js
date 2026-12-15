@@ -12,6 +12,7 @@ var lat=$("lat"),pt=$("pt"),pct=$("pct"),res=$("res"),live=$("live"),cur=-1,tm;
 function read(say){var v=+lat.value,k=Math.min(3,Math.floor(v/25)),L=D.lv[k];
  pct.textContent=v+"%";lat.setAttribute("aria-valuetext",v+"%");pt.style.transform="translateY("+((50-v)*.5+21).toFixed(1)+"px)";
  if(k!==cur){cur=k;res.querySelector("h3").textContent=L[0];res.querySelector("p").textContent=L[1];var a=res.querySelector("a");a.href=L[3];a.querySelector("b").textContent=L[2];a.querySelector("img").src=D.base+"../img/"+L[4]+"-icon.png"}
+ var td=$("todiag");if(td)td.href=td.href.split("?")[0]+"?p="+v;
  if(say){clearTimeout(tm);tm=setTimeout(function(){live.textContent=L[0]+". "+L[1];if(window.cgTrack)window.cgTrack("evidencia",{nivel:k})},600)}}
 lat.addEventListener("input",function(){read(true)});read(false);
 /* brújula */
