@@ -47,8 +47,8 @@ T={
  nh="Somos Meridiano 24",np="La consultoría que une la investigación con personas y datos, la planeación estratégica y la ejecución. Nos quedamos hasta medir el valor y dejamos la capacidad en tu equipo.",nn="Un meridiano es una línea de referencia: le dice a quien navega dónde está y hacia dónde ir. Un grado es una coordenada exacta. Nuestro símbolo junta las dos cosas.",
  sym=[("El aro","Tu organización completa, con sus cuatro direcciones."),("La línea","El meridiano: la referencia que la cruza de norte a sur, de la estrategia a la ejecución."),("El punto","La decisión. Sube hacia el norte conforme hay más evidencia.")],
  ah="Quiénes estamos detrás",
- jr="Estrategia, gobernanza y ejecución",jb="Conecta la visión del liderazgo con la operación.",
- cr="Investigación, datos e impacto",cb="Convierte evidencia en decisiones de negocio. Creó las apps Compass.",
+ jr="Co-Founder & COO. Estrategia, gobernanza y ejecución",jb="Conecta la visión del liderazgo con la operación.",
+ cr="Co-Founder & CEO. Investigación, datos e impacto",cb="Convierte evidencia en decisiones de negocio. Creó las apps Compass.",
  port="Portafolio en Notion",fig="Presentación en Figma",exp="Más de 23 años de experiencia combinada en banca, seguros, fintech, salud y retail.",
  th="Cuéntanos tu reto",tp="Marca lo que te suena conocido y lo llevamos al correo por ti.",
  retos=["Entender por qué perdemos clientes","Decidir qué construir y qué no","Priorizar el portafolio con criterios claros","Convertir la estrategia en OKR que se midan","Mejorar la conversión de canales digitales","Medir el impacto de nuestras iniciativas","Evolucionar la forma de trabajar","Medir capacidad y desempeño de equipos","Integrar IA a la investigación y la gestión"],
@@ -82,8 +82,8 @@ T={
  nh="We are Meridiano 24",np="The consultancy that brings together research with people and data, strategic planning and execution. We stay until the value is measured and leave the capability in your team.",nn="A meridian is a reference line: it tells navigators where they are and where to go. A degree is an exact coordinate. Our symbol brings both together.",
  sym=[("The ring","Your whole organization, with its four directions."),("The line","The meridian: the reference that crosses it from north to south, from strategy to execution."),("The dot","The decision. It climbs north as the evidence grows.")],
  ah="Who is behind it",
- jr="Strategy, governance and execution",jb="Connects leadership's vision with operations.",
- cr="Research, data and impact",cb="Turns evidence into business decisions. Created the Compass apps.",
+ jr="Co-Founder & COO. Strategy, governance and execution",jb="Connects leadership's vision with operations.",
+ cr="Co-Founder & CEO. Research, data and impact",cb="Turns evidence into business decisions. Created the Compass apps.",
  port="Portfolio on Notion",fig="Presentation on Figma",exp="23+ years of combined experience in banking, insurance, fintech, health and retail.",
  th="Tell us your challenge",tp="Tick what sounds familiar and we'll put it in the email for you.",
  retos=["Understanding why we lose customers","Deciding what to build and what not to","Prioritizing the portfolio with clear criteria","Turning strategy into OKRs that get measured","Improving conversion in digital channels","Measuring the impact of our initiatives","Evolving the way we work","Measuring team capacity and performance","Bringing AI into research and management"],
@@ -117,8 +117,8 @@ T={
  nh="Somos a Meridiano 24",np="A consultoria que une a pesquisa com pessoas e dados, o planejamento estratégico e a execução. Ficamos até medir o valor e deixamos a capacidade na sua equipe.",nn="Um meridiano é uma linha de referência: diz a quem navega onde está e para onde ir. Um grau é uma coordenada exata. Nosso símbolo junta as duas coisas.",
  sym=[("O aro","Sua organização completa, com suas quatro direções."),("A linha","O meridiano: a referência que a cruza de norte a sul, da estratégia à execução."),("O ponto","A decisão. Sobe para o norte conforme há mais evidência.")],
  ah="Quem está por trás",
- jr="Estratégia, governança e execução",jb="Conecta a visão da liderança com a operação.",
- cr="Pesquisa, dados e impacto",cb="Transforma evidência em decisões de negócio. Criou os apps Compass.",
+ jr="Co-Founder & COO. Estratégia, governança e execução",jb="Conecta a visão da liderança com a operação.",
+ cr="Co-Founder & CEO. Pesquisa, dados e impacto",cb="Transforma evidência em decisões de negócio. Criou os apps Compass.",
  port="Portfólio no Notion",fig="Apresentação no Figma",exp="Mais de 23 anos de experiência combinada em bancos, seguros, fintech, saúde e varejo.",
  th="Conte seu desafio",tp="Marque o que soa familiar e levamos para o e-mail por você.",
  retos=["Entender por que perdemos clientes","Decidir o que construir e o que não","Priorizar o portfólio com critérios claros","Transformar a estratégia em OKRs que se medem","Melhorar a conversão dos canais digitais","Medir o impacto das nossas iniciativas","Evoluir a forma de trabalhar","Medir capacidade e desempenho das equipes","Integrar IA à pesquisa e à gestão"],
@@ -149,7 +149,7 @@ def page(l):
     symb="".join(f'<li class="s{i}"><h3>{E(n)}</h3><p>{E(x)}</p></li>' for i,(n,x) in enumerate(t["sym"]))
     retos="".join(f'<label><input type="checkbox" value="{E(r)}"><span>{E(r)}</span></label>' for r in t["retos"])
     data=json.dumps({"lv":[[a,x,NAME[k],app(k,l),ICON[k]] for a,x,k in t["lv"]],"start":t["qstart"],"mail":MAIL,"subj":t["subj"],"b":[t["b0"],t["b1"],t["b2"],t["b3"]],"copied":t["copied"],"copy":t["copy"],"base":b},ensure_ascii=False).replace("<","\\u003c")
-    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Meridiano 24","slogan":"Decisiones con norte","url":url,"logo":U+"i/logo-carbon.svg","image":U+f"og-{l}.png","description":t["desc"],"areaServed":"Worldwide","email":MAIL,"sameAs":[LI_M],"founder":[{"@type":"Person","name":"Johana Mora Fonseca","sameAs":LI_J},{"@type":"Person","name":"Carlos Gutiérrez","sameAs":[LI_C,NOTION["es"]]}],"owns":{"@type":"Product","name":"Compass","url":HUB}},ensure_ascii=False).replace("<","\\u003c")
+    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Meridiano 24","slogan":"Decisiones con norte","url":url,"logo":U+"i/logo-carbon.svg","image":U+f"og-{l}.png","description":t["desc"],"areaServed":"Worldwide","email":MAIL,"sameAs":[LI_M],"founder":[{"@type":"Person","name":"Johana Mora Fonseca","jobTitle":"Co-Founder & COO","sameAs":LI_J},{"@type":"Person","name":"Carlos Gutiérrez","jobTitle":"Co-Founder & CEO","sameAs":[LI_C,NOTION["es"]]}],"owns":{"@type":"Product","name":"Compass","url":HUB}},ensure_ascii=False).replace("<","\\u003c")
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
 <head>
