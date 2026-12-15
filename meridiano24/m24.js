@@ -20,13 +20,11 @@ function pick(i,focus){var want=i*90,d=((want-ang)%360+540)%360-180;ang+=d;needl
  tabs.forEach(function(t,j){var on=i===j;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;$("p"+j).classList.toggle("on",on)});if(focus)tabs[i].focus()}
 tabs.forEach(function(t,i){t.addEventListener("click",function(){pick(i)});t.addEventListener("keydown",function(e){var n={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(n){e.preventDefault();pick((i+n+4)%4,true)}else if(e.key==="Home"){e.preventDefault();pick(0,true)}else if(e.key==="End"){e.preventDefault();pick(3,true)}})});
 pick(0);
-/* correo con los retos marcados */
-var send=$("send");
-function mail(){var r=all(".retos input:checked").map(function(x){return "- "+x.value}),b=[D.b[0],""];if(r.length)b.push(D.b[1],r.join("\r\n"),"");b.push(D.b[2],"","",D.b[3]);
- send.href="mailto:"+D.mail+"?subject="+encodeURIComponent(D.subj)+"&body="+encodeURIComponent(b.join("\r\n"))}
-all(".retos input").forEach(function(x){x.addEventListener("change",mail)});mail();
+/* mensaje con los retos marcados */
+function msg(){var r=all(".retos input:checked").map(function(x){return "- "+x.value}),b=[D.b[0],""];if(r.length)b.push(D.b[1],r.join("\n"),"");b.push(D.b[2],"","",D.b[3]);return b.join("\n")}
 var cp=$("copy"),ct;
-cp.addEventListener("click",function(){function ok(){cp.textContent=D.copied;$("cst").textContent=D.copied;clearTimeout(ct);ct=setTimeout(function(){cp.textContent=D.copy;$("cst").textContent=""},2500)}
- function sel(){var n=document.querySelector(".or").firstChild,r=document.createRange();r.selectNodeContents(n);var s=getSelection();s.removeAllRanges();s.addRange(r)}
- if(navigator.clipboard)navigator.clipboard.writeText(D.mail).then(ok,sel);else sel()});
+function ok(){cp.textContent=D.copied;$("cst").textContent=D.copied;clearTimeout(ct);ct=setTimeout(function(){cp.textContent=D.copy;$("cst").textContent=""},2500)}
+function viejo(){var t=document.createElement("textarea");t.value=msg();t.className="sr";document.body.appendChild(t);t.select();try{if(document.execCommand("copy"))ok()}catch(e){}t.remove();cp.focus()}
+function copia(){if(navigator.clipboard)navigator.clipboard.writeText(msg()).then(ok,viejo);else viejo()}
+cp.addEventListener("click",copia);$("send").addEventListener("click",copia);
 })();

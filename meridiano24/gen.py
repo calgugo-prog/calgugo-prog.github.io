@@ -4,7 +4,7 @@ Uso: cd meridiano24 && python3 gen.py"""
 import html, json, os, re
 ROOT=os.path.dirname(os.path.abspath(__file__))
 HUB="https://calgugo-prog.github.io/"; U=HUB+"meridiano24/"
-MAIL="calgugo@gmail.com"
+# Sin correo por ahora: el contacto es por LinkedIn. Cuando exista el correo oficial, se agrega aquí.
 LI_C="https://www.linkedin.com/in/calgugo/"; LI_J="https://www.linkedin.com/in/johana-mora-fonseca-94702221/"
 NOTION={"es":"https://www.notion.so/42962184f80281bf9b10ff6417ad637f","en":"https://www.notion.so/42b62184f80281049b0ac5a9b6b75d4c"}
 FIG="https://www.figma.com/proto/OxvO9KZdvAHDfKCo3Zfja2/UXR-PORTFOLIO-CGen?"
@@ -50,9 +50,9 @@ T={
  jr="Estrategia, gobernanza y ejecución",jb="Conecta la visión del liderazgo con la operación.",
  cr="Investigación, datos e impacto",cb="Convierte evidencia en decisiones de negocio. Creó las apps Compass.",
  port="Portafolio en Notion",fig="Presentación en Figma",exp="Más de 23 años de experiencia combinada en banca, seguros, fintech, salud y retail.",
- th="Cuéntanos tu reto",tp="Marca lo que te suena conocido y lo llevamos al correo por ti.",
+ th="Cuéntanos tu reto",tp="Marca lo que te suena conocido, copia el mensaje y envíanoslo por LinkedIn.",
  retos=["Entender por qué perdemos clientes","Decidir qué construir y qué no","Priorizar el portafolio con criterios claros","Convertir la estrategia en OKR que se midan","Mejorar la conversión de canales digitales","Medir el impacto de nuestras iniciativas","Evolucionar la forma de trabajar","Medir capacidad y desempeño de equipos","Integrar IA a la investigación y la gestión"],
- send="Escribir correo",copy="Copiar dirección",copied="Dirección copiada",subj="Hablemos: Meridiano 24",b0="Hola, Johana y Carlos:",b1="Estos retos nos suenan conocidos:",b2="Un poco de contexto sobre nuestra organización:",b3="Nos gustaría conversar.",orli="O por LinkedIn:",
+ send="Copiar mensaje y abrir LinkedIn",copy="Solo copiar el mensaje",copied="Mensaje copiado",b0="Hola, Johana y Carlos:",b1="Estos retos nos suenan conocidos:",b2="Un poco de contexto sobre nuestra organización:",b3="Nos gustaría conversar.",orli="También puedes escribirnos directo:",
  rights="Todos los derechos reservados.",an="Medición anónima de visitas, sin cookies",made="Creadores de"),
 "en":dict(lang="en",title="Meridiano 24 · Strategy, research and execution consulting",
  desc="We help organizations decide with evidence and execute with focus. Founded by Johana Mora Fonseca and Carlos Gutiérrez, creators of Compass.",
@@ -85,9 +85,9 @@ T={
  jr="Strategy, governance and execution",jb="Connects leadership's vision with operations.",
  cr="Research, data and impact",cb="Turns evidence into business decisions. Created the Compass apps.",
  port="Portfolio on Notion",fig="Presentation on Figma",exp="23+ years of combined experience in banking, insurance, fintech, health and retail.",
- th="Tell us your challenge",tp="Tick what sounds familiar and we'll put it in the email for you.",
+ th="Tell us your challenge",tp="Tick what sounds familiar, copy the message and send it to us on LinkedIn.",
  retos=["Understanding why we lose customers","Deciding what to build and what not to","Prioritizing the portfolio with clear criteria","Turning strategy into OKRs that get measured","Improving conversion in digital channels","Measuring the impact of our initiatives","Evolving the way we work","Measuring team capacity and performance","Bringing AI into research and management"],
- send="Write an email",copy="Copy address",copied="Address copied",subj="Let's talk: Meridiano 24",b0="Hi Johana and Carlos,",b1="These challenges sound familiar:",b2="A bit of context about our organization:",b3="We'd like to talk.",orli="Or on LinkedIn:",
+ send="Copy message and open LinkedIn",copy="Just copy the message",copied="Message copied",b0="Hi Johana and Carlos,",b1="These challenges sound familiar:",b2="A bit of context about our organization:",b3="We'd like to talk.",orli="You can also write to us directly:",
  rights="All rights reserved.",an="Anonymous visit measurement, no cookies",made="Creators of"),
 "pt":dict(lang="pt-BR",title="Meridiano 24 · Consultoria em estratégia, pesquisa e execução",
  desc="Ajudamos organizações a decidir com evidência e executar com foco. Fundada por Johana Mora Fonseca e Carlos Gutiérrez, criadores do Compass.",
@@ -120,9 +120,9 @@ T={
  jr="Estratégia, governança e execução",jb="Conecta a visão da liderança com a operação.",
  cr="Pesquisa, dados e impacto",cb="Transforma evidência em decisões de negócio. Criou os apps Compass.",
  port="Portfólio no Notion",fig="Apresentação no Figma",exp="Mais de 23 anos de experiência combinada em bancos, seguros, fintech, saúde e varejo.",
- th="Conte seu desafio",tp="Marque o que soa familiar e levamos para o e-mail por você.",
+ th="Conte seu desafio",tp="Marque o que soa familiar, copie a mensagem e envie para nós pelo LinkedIn.",
  retos=["Entender por que perdemos clientes","Decidir o que construir e o que não","Priorizar o portfólio com critérios claros","Transformar a estratégia em OKRs que se medem","Melhorar a conversão dos canais digitais","Medir o impacto das nossas iniciativas","Evoluir a forma de trabalhar","Medir capacidade e desempenho das equipes","Integrar IA à pesquisa e à gestão"],
- send="Escrever e-mail",copy="Copiar endereço",copied="Endereço copiado",subj="Vamos conversar: Meridiano 24",b0="Olá, Johana e Carlos:",b1="Estes desafios soam familiares:",b2="Um pouco de contexto sobre nossa organização:",b3="Gostaríamos de conversar.",orli="Ou pelo LinkedIn:",
+ send="Copiar mensagem e abrir o LinkedIn",copy="Só copiar a mensagem",copied="Mensagem copiada",b0="Olá, Johana e Carlos:",b1="Estes desafios soam familiares:",b2="Um pouco de contexto sobre nossa organização:",b3="Gostaríamos de conversar.",orli="Você também pode nos escrever direto:",
  rights="Todos os direitos reservados.",an="Medição anônima de visitas, sem cookies",made="Criadores do"),
 }
 LI_M="https://www.linkedin.com/company/meridiano-24/"
@@ -148,7 +148,7 @@ def page(l):
 <a class="tool" href="{app(k,l)}"><img src="{b}../img/{ICON[k]}-icon.png" alt="" width="56" height="56"><span><small>{E(t["tool"])}</small><b>{NAME[k]}</b><i>{E(q)}</i></span></a></div>''' for i,(c,d,s,k,q,li) in enumerate(t["dirs"]))
     symb="".join(f'<li class="s{i}"><h3>{E(n)}</h3><p>{E(x)}</p></li>' for i,(n,x) in enumerate(t["sym"]))
     retos="".join(f'<label><input type="checkbox" value="{E(r)}"><span>{E(r)}</span></label>' for r in t["retos"])
-    data=json.dumps({"lv":[[a,x,NAME[k],app(k,l),ICON[k]] for a,x,k in t["lv"]],"start":t["qstart"],"mail":MAIL,"subj":t["subj"],"b":[t["b0"],t["b1"],t["b2"],t["b3"]],"copied":t["copied"],"copy":t["copy"],"base":b},ensure_ascii=False).replace("<","\\u003c")
+    data=json.dumps({"lv":[[a,x,NAME[k],app(k,l),ICON[k]] for a,x,k in t["lv"]],"start":t["qstart"],"b":[t["b0"],t["b1"],t["b2"],t["b3"]],"copied":t["copied"],"copy":t["copy"],"base":b},ensure_ascii=False).replace("<","\\u003c")
     ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Meridiano 24","slogan":"Decisiones con norte","url":url,"logo":U+"i/logo-carbon.svg","image":U+f"og-{l}.png","description":t["desc"],"areaServed":"Worldwide","sameAs":[LI_M],"founder":[{"@type":"Person","name":"Johana Mora Fonseca","sameAs":LI_J},{"@type":"Person","name":"Carlos Gutiérrez","sameAs":[LI_C,NOTION["es"]]}],"owns":{"@type":"Product","name":"Compass","url":HUB}},ensure_ascii=False).replace("<","\\u003c")
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
@@ -201,8 +201,8 @@ def page(l):
 <a class="fan" href="{LI_M}" {ext} tabindex="-1" aria-hidden="true"><img src="{b}i/li-1.webp" width="600" height="750" alt="" loading="lazy"><img src="{b}i/li-2.webp" width="600" height="750" alt="" loading="lazy"><img src="{b}i/li-3.webp" width="600" height="750" alt="" loading="lazy"></a></div></section>
 
 <section class="talk dark" id="contacto"><div class="w"><div class="hd"><h2>{E(t["th"])}</h2><p class="lead">{E(t["tp"])}</p></div><div class="retos">{retos}</div>
-<div class="acts"><a class="btn" id="send" href="mailto:{MAIL}">{E(t["send"])}</a><button class="btn o" id="copy" type="button">{E(t["copy"])}</button><span class="sr" id="cst" aria-live="polite"></span></div>
-<p class="or">{MAIL}<br>{E(t["orli"])} <a href="{LI_M}" {ext}>Meridiano 24</a>, <a href="{LI_J}" {ext}>Johana Mora Fonseca</a>, <a href="{LI_C}" {ext}>Carlos Gutiérrez</a></p></div></section>
+<div class="acts"><a class="btn" id="send" href="{LI_M}" {ext}>{LIG}&nbsp; {E(t["send"])}</a><button class="btn o" id="copy" type="button">{E(t["copy"])}</button><span class="sr" id="cst" aria-live="polite"></span></div>
+<p class="or">{E(t["orli"])} <a href="{LI_J}" {ext}>Johana Mora Fonseca</a>, <a href="{LI_C}" {ext}>Carlos Gutiérrez</a></p></div></section>
 </main>
 <footer class="dark"><div class="w">{svg("logo-papel.svg",'class="fl" aria-hidden="true"')}<p>{E(t["made"])} <a href="{hub}">Compass by Meridiano 24</a></p><p><a class="fli" href="{LI_M}" {ext}>{LIG}LinkedIn</a></p><p>© 2026 Meridiano 24. {E(t["rights"])}</p><label class="an"><input type="checkbox" data-anopt="1" checked> {E(t["an"])} <span id="umnote" aria-live="polite"></span></label></div></footer>
 <script type="application/json" id="d">{data}</script><script src="{b}m24.js" defer></script><script src="{b}um.js" defer></script>
