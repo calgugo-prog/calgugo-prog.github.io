@@ -125,6 +125,11 @@ T={
  send="Escrever e-mail",copy="Copiar endereço",copied="Endereço copiado",subj="Vamos conversar: Meridiano 24",b0="Olá, Johana e Carlos:",b1="Estes desafios soam familiares:",b2="Um pouco de contexto sobre nossa organização:",b3="Gostaríamos de conversar.",orli="Ou pelo LinkedIn:",
  rights="Todos os direitos reservados.",an="Medição anônima de visitas, sem cookies",made="Criadores do"),
 }
+LI_M="https://www.linkedin.com/company/meridiano-24/"
+LIT={"es":("Sigamos la conversación en LinkedIn","Ahí compartimos preguntas, datos con fuente y métodos para decidir mejor.","Seguir a Meridiano 24","Meridiano 24 en LinkedIn"),
+"en":("Let's keep talking on LinkedIn","That's where we share questions, sourced data and methods for better decisions.","Follow Meridiano 24","Meridiano 24 on LinkedIn"),
+"pt":("Vamos continuar a conversa no LinkedIn","Lá compartilhamos perguntas, dados com fonte e métodos para decidir melhor.","Seguir a Meridiano 24","Meridiano 24 no LinkedIn")}
+LIG='<svg class="lig" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 8.9h3.3v10.6H4.6zM6.25 3.6a1.95 1.95 0 1 1 0 3.9 1.95 1.95 0 0 1 0-3.9zM9.9 8.9h3.2v1.45h.05c.44-.84 1.53-1.73 3.15-1.73 3.37 0 4 2.2 4 5.1v5.78H17v-5.12c0-1.22-.02-2.8-1.7-2.8-1.7 0-1.97 1.33-1.97 2.7v5.22H9.9z"/></svg>'
 ICON={"strategy":"sc","research":"rc","data":"dc","execution":"ec"}
 NAME={k:k.capitalize()+" Compass" for k in ICON}
 def sym(cls="",dot="",extra=""):
@@ -132,7 +137,7 @@ def sym(cls="",dot="",extra=""):
     return f'<svg class="{cls}" viewBox="-61 -61 122 122" aria-hidden="true">{extra}<circle r="45.25" fill="none" stroke="currentColor" stroke-width="9.5"/><path d="M0-61V61" stroke="currentColor" stroke-width="7"/><circle class="pt" r="13.5" cy="-21" fill="currentColor" {dot}/></svg>'
 
 def page(l):
-    t=T[l]; b="" if l=="es" else "../"; hub=b+"../"+LANGS[l][1]; ev="en" if l=="pt" else l; url=U+LANGS[l][1]
+    t=T[l]; li=LIT[l]; b="" if l=="es" else "../"; hub=b+"../"+LANGS[l][1]; ev="en" if l=="pt" else l; url=U+LANGS[l][1]
     ext='target="_blank" rel="noopener noreferrer"'
     nav="".join(f'<a href="#{i}">{E(n)}</a>' for i,n in t["nav"])
     langs="".join(f'<a href="{(b+LANGS[k][1]) or "./"}" hreflang="{T[k]["lang"]}" lang="{T[k]["lang"]}" aria-label="{LANGS[k][0]}"{" aria-current=true" if k==l else ""}>{k.upper()}</a>' for k in LANGS)
@@ -144,7 +149,7 @@ def page(l):
     symb="".join(f'<li class="s{i}"><h3>{E(n)}</h3><p>{E(x)}</p></li>' for i,(n,x) in enumerate(t["sym"]))
     retos="".join(f'<label><input type="checkbox" value="{E(r)}"><span>{E(r)}</span></label>' for r in t["retos"])
     data=json.dumps({"lv":[[a,x,NAME[k],app(k,l),ICON[k]] for a,x,k in t["lv"]],"start":t["qstart"],"mail":MAIL,"subj":t["subj"],"b":[t["b0"],t["b1"],t["b2"],t["b3"]],"copied":t["copied"],"copy":t["copy"],"base":b},ensure_ascii=False).replace("<","\\u003c")
-    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Meridiano 24","slogan":"Decisiones con norte","url":url,"logo":U+"i/logo-carbon.svg","image":U+f"og-{l}.png","description":t["desc"],"areaServed":"Worldwide","founder":[{"@type":"Person","name":"Johana Mora Fonseca","sameAs":LI_J},{"@type":"Person","name":"Carlos Gutiérrez","sameAs":[LI_C,NOTION["es"]]}],"owns":{"@type":"Product","name":"Compass","url":HUB}},ensure_ascii=False).replace("<","\\u003c")
+    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Meridiano 24","slogan":"Decisiones con norte","url":url,"logo":U+"i/logo-carbon.svg","image":U+f"og-{l}.png","description":t["desc"],"areaServed":"Worldwide","sameAs":[LI_M],"founder":[{"@type":"Person","name":"Johana Mora Fonseca","sameAs":LI_J},{"@type":"Person","name":"Carlos Gutiérrez","sameAs":[LI_C,NOTION["es"]]}],"owns":{"@type":"Product","name":"Compass","url":HUB}},ensure_ascii=False).replace("<","\\u003c")
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
 <head>
@@ -167,7 +172,7 @@ def page(l):
 <a class="skip" href="#contenido">{E(t["skip"])}</a>
 <div class="meridiano" aria-hidden="true"><i></i></div>
 <header class="top"><div class="w"><a class="brand" href="#inicio" aria-label="Meridiano 24">{svg("logo-papel.svg",'class="full" aria-hidden="true"')}{svg("compacto-papel.svg",'class="mini" aria-hidden="true"')}</a>
-<nav aria-label="{E(t["menu"])}">{nav}</nav><div class="langs" role="group" aria-label="{E(t["langl"])}">{langs}</div><a class="btn s" href="#contacto">{E(t["talk"])}</a></div></header>
+<nav aria-label="{E(t["menu"])}">{nav}</nav><div class="langs" role="group" aria-label="{E(t["langl"])}">{langs}</div><a class="li" href="{LI_M}" {ext} aria-label="{E(li[3])}">{LIG}</a><a class="btn s" href="#contacto">{E(t["talk"])}</a></div></header>
 <main id="contenido" tabindex="-1">
 <section class="hero dark" id="inicio"><div class="w"><div class="say"><h1>{E(t["h1a"])}<br>{E(t["h1b"])} <em>{E(t["h1c"])}</em></h1><p class="lead">{E(t["sub"])}</p><div class="acts"><a class="btn" href="#contacto">{E(t["talk"])}</a><a class="btn o" href="#evidencia">{E(t["cta2"])}</a></div></div>
 {svg("hero.svg",'class="mark" role="img" aria-label="24°"')}<p class="desc">{E(t["foot1"])}</p></div></section>
@@ -192,11 +197,14 @@ def page(l):
 <article><img src="{b}i/carlos.webp" width="600" height="922" alt="Carlos Gutiérrez" loading="lazy"><div><h3>Carlos Gutiérrez</h3><p class="r">{E(t["cr"])}</p><p>{E(t["cb"])}</p><p class="ln"><a href="{LI_C}" {ext}>LinkedIn</a><a href="{NOTION[ev]}" {ext}>{E(t["port"])}</a><a href="{FIGMA[ev]}" {ext}>{E(t["fig"])}</a></p></div></article></div>
 </div></section>
 
+<section class="lin" id="linkedin"><div class="w"><div><h2>{E(li[0])}</h2><p class="lead">{E(li[1])}</p><a class="btn k" href="{LI_M}" {ext}>{LIG}{E(li[2])}</a></div>
+<a class="fan" href="{LI_M}" {ext} tabindex="-1" aria-hidden="true"><img src="{b}i/li-1.webp" width="600" height="750" alt="" loading="lazy"><img src="{b}i/li-2.webp" width="600" height="750" alt="" loading="lazy"><img src="{b}i/li-3.webp" width="600" height="750" alt="" loading="lazy"></a></div></section>
+
 <section class="talk dark" id="contacto"><div class="w"><div class="hd"><h2>{E(t["th"])}</h2><p class="lead">{E(t["tp"])}</p></div><div class="retos">{retos}</div>
 <div class="acts"><a class="btn" id="send" href="mailto:{MAIL}">{E(t["send"])}</a><button class="btn o" id="copy" type="button">{E(t["copy"])}</button><span class="sr" id="cst" aria-live="polite"></span></div>
-<p class="or">{MAIL}<br>{E(t["orli"])} <a href="{LI_J}" {ext}>Johana Mora Fonseca</a>, <a href="{LI_C}" {ext}>Carlos Gutiérrez</a></p></div></section>
+<p class="or">{MAIL}<br>{E(t["orli"])} <a href="{LI_M}" {ext}>Meridiano 24</a>, <a href="{LI_J}" {ext}>Johana Mora Fonseca</a>, <a href="{LI_C}" {ext}>Carlos Gutiérrez</a></p></div></section>
 </main>
-<footer class="dark"><div class="w">{svg("logo-papel.svg",'class="fl" aria-hidden="true"')}<p>{E(t["made"])} <a href="{hub}">Compass by Meridiano 24</a></p><p>© 2026 Meridiano 24. {E(t["rights"])}</p><label class="an"><input type="checkbox" data-anopt="1" checked> {E(t["an"])} <span id="umnote" aria-live="polite"></span></label></div></footer>
+<footer class="dark"><div class="w">{svg("logo-papel.svg",'class="fl" aria-hidden="true"')}<p>{E(t["made"])} <a href="{hub}">Compass by Meridiano 24</a></p><p><a class="fli" href="{LI_M}" {ext}>{LIG}LinkedIn</a></p><p>© 2026 Meridiano 24. {E(t["rights"])}</p><label class="an"><input type="checkbox" data-anopt="1" checked> {E(t["an"])} <span id="umnote" aria-live="polite"></span></label></div></footer>
 <script type="application/json" id="d">{data}</script><script src="{b}m24.js" defer></script><script src="{b}um.js" defer></script>
 </body></html>'''
 if __name__=="__main__":
