@@ -9,7 +9,7 @@ LI_C="https://www.linkedin.com/in/calgugo/"; LI_J="https://www.linkedin.com/in/j
 NOTION={"es":"https://www.notion.so/42962184f80281bf9b10ff6417ad637f","en":"https://www.notion.so/42b62184f80281049b0ac5a9b6b75d4c"}
 FIG="https://www.figma.com/proto/OxvO9KZdvAHDfKCo3Zfja2/UXR-PORTFOLIO-CGen?"
 FIGMA={"es":FIG+"node-id=188-452&scaling=contain&content-scaling=fixed&starting-point-node-id=188%3A452&page-id=0%3A1","en":FIG+"node-id=176-3&scaling=contain&content-scaling=fixed&starting-point-node-id=176%3A3&page-id=176%3A2"}
-SRC=["https://www.cbinsights.com/research/startup-failure-reasons-top/","https://hbr.org/2014/10/the-value-of-keeping-the-right-customers","https://www.mckinsey.com/capabilities/mckinsey-design/our-insights/the-business-value-of-design"]
+SRC=["https://www.cbinsights.com/research/report/startup-failure-reasons-top/","https://hbr.org/2014/10/the-value-of-keeping-the-right-customers","https://www.mckinsey.com/capabilities/mckinsey-design/our-insights/the-business-value-of-design"]
 E=html.escape
 svg=lambda n,a="":re.sub(r"<svg ","<svg "+a+" ",open(f"{ROOT}/i/{n}").read(),count=1)
 LANGS={"es":("Español",""),"en":("English","en/"),"pt":("Português","pt/")}
@@ -30,7 +30,7 @@ T={
      ("El rumbo se ve","Conocen a sus clientes. El riesgo ahora es querer hacerlo todo: pongan criterios claros y decidan también qué no harán.","strategy"),
      ("Deciden con evidencia","Lo difícil ya está. Falta sostenerlo: objetivos que se midan, seguimiento que desbloquee y aprendizajes que se queden en casa.","execution")],
  ch="Decidir a ciegas tiene precio",cp="No faltan ideas. Falta preguntar antes de invertir.",
- cost=[("42%","de las startups que fracasaron contó que no había mercado para lo que construyeron.","CB Insights, análisis de cierres de startups"),
+ cost=[("43%","de las startups que cerraron tenía un producto que no encajaba con su mercado.","CB Insights, 431 cierres desde 2023"),
        ("5 a 25×","más puede costar conseguir un cliente nuevo que conservar a uno actual.","Harvard Business Review, 2014"),
        ("+32 pp","más crecieron en ingresos, en cinco años, las empresas líderes en diseño frente a su industria.","McKinsey, 300 empresas, 2018")],src="Fuente:",
  mh="Cómo trabajamos",mp="De la pregunta al resultado, sin soltar el hilo.",keep="Te quedas con",
@@ -65,7 +65,7 @@ T={
      ("The course is visible","You know your customers. The risk now is wanting to do everything: set clear criteria and decide what you won't do, too.","strategy"),
      ("Deciding with evidence","The hard part is done. Now sustain it: goals that get measured, follow-up that unblocks and lessons that stay in-house.","execution")],
  ch="Deciding blind has a price",cp="Ideas aren't what's missing. Asking before investing is.",
- cost=[("42%","of failed startups said there was no market for what they had built.","CB Insights, startup post-mortem analysis"),
+ cost=[("43%","of startups that shut down had a product that didn't fit its market.","CB Insights, 431 shutdowns since 2023"),
        ("5 to 25×","more is what winning a new customer can cost, compared with keeping a current one.","Harvard Business Review, 2014"),
        ("+32 pp","more revenue growth over five years for design leaders than for their industry peers.","McKinsey, 300 companies, 2018")],src="Source:",
  mh="How we work",mp="From question to result, without dropping the thread.",keep="You keep",
@@ -100,7 +100,7 @@ T={
      ("O rumo aparece","Vocês conhecem seus clientes. O risco agora é querer fazer tudo: definam critérios claros e decidam também o que não farão.","strategy"),
      ("Decidem com evidência","O difícil já foi feito. Falta sustentar: objetivos que se medem, acompanhamento que desbloqueia e aprendizados que ficam em casa.","execution")],
  ch="Decidir às cegas tem preço",cp="Não faltam ideias. Falta perguntar antes de investir.",
- cost=[("42%","das startups que fracassaram contaram que não havia mercado para o que construíram.","CB Insights, análise de encerramentos de startups"),
+ cost=[("43%","das startups que fecharam tinham um produto que não se encaixava no mercado.","CB Insights, 431 encerramentos desde 2023"),
        ("5 a 25×","mais pode custar conquistar um cliente novo do que manter um atual.","Harvard Business Review, 2014"),
        ("+32 pp","a mais de crescimento de receita em cinco anos tiveram as empresas líderes em design frente ao seu setor.","McKinsey, 300 empresas, 2018")],src="Fonte:",
  mh="Como trabalhamos",mp="Da pergunta ao resultado, sem perder o fio.",keep="Você fica com",
