@@ -20,10 +20,10 @@ def app(k,l):
 
 T={
 "es":dict(lang="es",title="Meridiano 24 · Consultoría en estrategia, investigación y ejecución",
- desc="Ayudamos a las organizaciones de Latinoamérica a decidir con evidencia y ejecutar con foco. Fundada por Johana Mora Fonseca y Carlos Gutiérrez, creadores de Compass.",
+ desc="Ayudamos a las organizaciones a decidir con evidencia y ejecutar con foco. Fundada por Johana Mora Fonseca y Carlos Gutiérrez, creadores de Compass.",
  skip="Ir al contenido",nav=[("somos","Meridiano 24"),("metodo","Cómo trabajamos"),("direcciones","Servicios y Compass"),("nosotros","Nosotros")],talk="Cuéntanos tu reto",menu="Secciones",langl="Idioma",
  h1a="Decisiones",h1b="con",h1c="norte.",sub="Investigamos lo que viven tus clientes, tus equipos y tus datos. Lo convertimos en prioridades y te acompañamos hasta medir el valor.",
- cta2="¿Decides con evidencia?",foot1="Consultoría en estrategia, investigación y ejecución para organizaciones de Latinoamérica.",
+ cta2="¿Decides con evidencia?",foot1="Consultoría en estrategia, investigación y ejecución, donde esté tu organización.",
  qh="¿Cuánto de lo que sabes de tus clientes es evidencia, y cuánto es supuesto?",qp="Mueve el punto hasta donde crees que está tu organización.",qa="Todo es supuesto",qb="Todo es evidencia",qlab="Qué parte es evidencia",qnote="No es un diagnóstico: es una buena primera pregunta para tu comité.",qstart="Empieza con",
  lv=[("Navegan de memoria","Casi todo descansa en la experiencia de unas cuantas personas. Elige la decisión más cara del trimestre y, antes de tomarla, habla con quienes la van a vivir.","research"),
      ("Hay señales sueltas","Tienen encuestas y reportes, pero pocos cambian una decisión. Antes de pedir otro estudio, reúne lo que ya saben y marca los huecos.","data"),
@@ -52,13 +52,13 @@ T={
  port="Portafolio en Notion",fig="Presentación en Figma",exp="Más de 23 años de experiencia combinada en banca, seguros, fintech, salud y retail.",
  th="Cuéntanos tu reto",tp="Marca lo que te suena conocido y lo llevamos al correo por ti.",
  retos=["Entender por qué perdemos clientes","Decidir qué construir y qué no","Priorizar el portafolio con criterios claros","Convertir la estrategia en OKR que se midan","Mejorar la conversión de canales digitales","Medir el impacto de nuestras iniciativas","Evolucionar la forma de trabajar","Medir capacidad y desempeño de equipos","Integrar IA a la investigación y la gestión"],
- send="Escribir correo",copy="Copiar dirección",copied="Dirección copiada",subj="Hablemos: Meridiano 24",b0="Hola, Johana y Carlos:",b1="Estos retos nos suenan conocidos:",b2="Un poco de contexto sobre nuestra organización:",b3="Nos gustaría platicar.",orli="O por LinkedIn:",
+ send="Escribir correo",copy="Copiar dirección",copied="Dirección copiada",subj="Hablemos: Meridiano 24",b0="Hola, Johana y Carlos:",b1="Estos retos nos suenan conocidos:",b2="Un poco de contexto sobre nuestra organización:",b3="Nos gustaría conversar.",orli="O por LinkedIn:",
  rights="Todos los derechos reservados.",an="Medición anónima de visitas, sin cookies",made="Creadores de"),
 "en":dict(lang="en",title="Meridiano 24 · Strategy, research and execution consulting",
- desc="We help organizations in Latin America decide with evidence and execute with focus. Founded by Johana Mora Fonseca and Carlos Gutiérrez, creators of Compass.",
+ desc="We help organizations decide with evidence and execute with focus. Founded by Johana Mora Fonseca and Carlos Gutiérrez, creators of Compass.",
  skip="Skip to content",nav=[("somos","Meridiano 24"),("metodo","How we work"),("direcciones","Services and Compass"),("nosotros","About us")],talk="Tell us your challenge",menu="Sections",langl="Language",
  h1a="Decisions",h1b="with a",h1c="true north.",sub="We research what your customers, your teams and your data are going through. We turn it into priorities and stay with you until the value is measured.",
- cta2="Do you decide with evidence?",foot1="Strategy, research and execution consulting for organizations in Latin America.",
+ cta2="Do you decide with evidence?",foot1="Strategy, research and execution consulting, wherever your organization is.",
  qh="How much of what you know about your customers is evidence, and how much is assumption?",qp="Move the dot to where you think your organization stands.",qa="All assumption",qb="All evidence",qlab="Share that is evidence",qnote="It isn't a diagnosis. It's a good first question for your leadership team.",qstart="Start with",
  lv=[("Navigating from memory","Almost everything rests on the experience of a few people. Pick the most expensive decision of the quarter and, before making it, talk to those who will live with it.","research"),
      ("Scattered signals","You have surveys and reports, but few of them change a decision. Before ordering another study, gather what you already know and mark the gaps.","data"),
@@ -90,10 +90,10 @@ T={
  send="Write an email",copy="Copy address",copied="Address copied",subj="Let's talk: Meridiano 24",b0="Hi Johana and Carlos,",b1="These challenges sound familiar:",b2="A bit of context about our organization:",b3="We'd like to talk.",orli="Or on LinkedIn:",
  rights="All rights reserved.",an="Anonymous visit measurement, no cookies",made="Creators of"),
 "pt":dict(lang="pt-BR",title="Meridiano 24 · Consultoria em estratégia, pesquisa e execução",
- desc="Ajudamos organizações da América Latina a decidir com evidência e executar com foco. Fundada por Johana Mora Fonseca e Carlos Gutiérrez, criadores do Compass.",
+ desc="Ajudamos organizações a decidir com evidência e executar com foco. Fundada por Johana Mora Fonseca e Carlos Gutiérrez, criadores do Compass.",
  skip="Ir para o conteúdo",nav=[("somos","Meridiano 24"),("metodo","Como trabalhamos"),("direcciones","Serviços e Compass"),("nosotros","Sobre nós")],talk="Conte seu desafio",menu="Seções",langl="Idioma",
  h1a="Decisões",h1b="com",h1c="norte.",sub="Pesquisamos o que vivem seus clientes, suas equipes e seus dados. Transformamos isso em prioridades e acompanhamos você até medir o valor.",
- cta2="Você decide com evidência?",foot1="Consultoria em estratégia, pesquisa e execução para organizações da América Latina.",
+ cta2="Você decide com evidência?",foot1="Consultoria em estratégia, pesquisa e execução, onde quer que sua organização esteja.",
  qh="Quanto do que você sabe sobre seus clientes é evidência, e quanto é suposição?",qp="Mova o ponto até onde você acha que sua organização está.",qa="Tudo é suposição",qb="Tudo é evidência",qlab="Que parte é evidência",qnote="Não é um diagnóstico: é uma boa primeira pergunta para a sua diretoria.",qstart="Comece com",
  lv=[("Navegam de memória","Quase tudo depende da experiência de poucas pessoas. Escolha a decisão mais cara do trimestre e, antes de tomá-la, converse com quem vai vivê-la.","research"),
      ("Há sinais soltos","Vocês têm pesquisas e relatórios, mas poucos mudam uma decisão. Antes de pedir outro estudo, reúna o que já sabem e marque as lacunas.","data"),
@@ -144,7 +144,7 @@ def page(l):
     symb="".join(f'<li class="s{i}"><h3>{E(n)}</h3><p>{E(x)}</p></li>' for i,(n,x) in enumerate(t["sym"]))
     retos="".join(f'<label><input type="checkbox" value="{E(r)}"><span>{E(r)}</span></label>' for r in t["retos"])
     data=json.dumps({"lv":[[a,x,NAME[k],app(k,l),ICON[k]] for a,x,k in t["lv"]],"start":t["qstart"],"mail":MAIL,"subj":t["subj"],"b":[t["b0"],t["b1"],t["b2"],t["b3"]],"copied":t["copied"],"copy":t["copy"],"base":b},ensure_ascii=False).replace("<","\\u003c")
-    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Meridiano 24","slogan":"Decisiones con norte","url":url,"logo":U+"i/logo-carbon.svg","image":U+f"og-{l}.png","description":t["desc"],"areaServed":"Latin America","founder":[{"@type":"Person","name":"Johana Mora Fonseca","sameAs":LI_J},{"@type":"Person","name":"Carlos Gutiérrez","sameAs":[LI_C,NOTION["es"]]}],"owns":{"@type":"Product","name":"Compass","url":HUB}},ensure_ascii=False).replace("<","\\u003c")
+    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","name":"Meridiano 24","slogan":"Decisiones con norte","url":url,"logo":U+"i/logo-carbon.svg","image":U+f"og-{l}.png","description":t["desc"],"areaServed":"Worldwide","founder":[{"@type":"Person","name":"Johana Mora Fonseca","sameAs":LI_J},{"@type":"Person","name":"Carlos Gutiérrez","sameAs":[LI_C,NOTION["es"]]}],"owns":{"@type":"Product","name":"Compass","url":HUB}},ensure_ascii=False).replace("<","\\u003c")
     return f'''<!DOCTYPE html>
 <html lang="{t["lang"]}">
 <head>
