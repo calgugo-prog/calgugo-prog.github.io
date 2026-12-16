@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera el Diagnóstico Meridiano en español, inglés y portugués.
 Uso: cd meridiano24/diagnostico && python3 gen.py"""
-import html, json, os, re, importlib
+import html, json, os, re, importlib, hashlib
 ROOT=os.path.dirname(os.path.abspath(__file__)); M24=os.path.dirname(ROOT)
 HUB="https://calgugo-prog.github.io/"; U=HUB+"meridiano24/diagnostico/"
 MAIL="meridianom24@gmail.com"
@@ -10,6 +10,7 @@ LANGS={"es":("Español",""),"en":("English","en/"),"pt":("Português","pt/")}
 PT_APPS={"strategy","execution","data"}
 def app(k,l): return f"{HUB}{k}-compass/"+{"es":"","en":"en/","pt":"pt/" if k in PT_APPS else "en/"}[l]
 svg=lambda n,a="":re.sub(r"<svg ","<svg "+a+" ",open(f"{M24}/i/{n}").read(),count=1)
+def V(f): return hashlib.sha1(open(f"{ROOT}/{f}","rb").read()).hexdigest()[:8]
 def content(l):
     try: return importlib.import_module("c_"+l).C
     except ModuleNotFoundError: return None
@@ -34,7 +35,7 @@ def page(l,C):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Meridiano 24"><meta property="og:title" content="{E(C["title"])}"><meta property="og:description" content="{E(C["desc"])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{U}og-{l}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121212">
 <link rel="preload" href="{b}../f/id500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{b}../f/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{b}diag.css">
+<link rel="stylesheet" href="{b}diag.css?v={V("diag.css")}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body data-v="intro">
@@ -45,7 +46,7 @@ def page(l,C):
 <main id="view" tabindex="-1"></main>
 <p class="sr" aria-live="polite" id="live"></p>
 <footer class="foot"><div class="w">{svg("logo-papel.svg",'aria-hidden="true"')}<p>{E(u["r_by"])} <a href="{site}">Meridiano 24</a> · <a href="{HUB}{LANGS[l][1]}">{E(u["r_comp"])}</a></p><p><a href="mailto:{MAIL}">{MAIL}</a></p></div></footer>
-<script type="application/json" id="d">{js}</script><script src="{b}diag.js" defer></script><script src="{b}um.js" defer></script>
+<script type="application/json" id="d">{js}</script><script src="{b}diag.js?v={V("diag.js")}" defer></script><script src="{b}um.js" defer></script>
 </body>
 </html>
 '''

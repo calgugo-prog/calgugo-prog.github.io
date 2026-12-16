@@ -132,6 +132,10 @@ LIT={"es":("Sigamos la conversación en LinkedIn","Ahí compartimos preguntas, d
 LIG='<svg class="lig" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 8.9h3.3v10.6H4.6zM6.25 3.6a1.95 1.95 0 1 1 0 3.9 1.95 1.95 0 0 1 0-3.9zM9.9 8.9h3.2v1.45h.05c.44-.84 1.53-1.73 3.15-1.73 3.37 0 4 2.2 4 5.1v5.78H17v-5.12c0-1.22-.02-2.8-1.7-2.8-1.7 0-1.97 1.33-1.97 2.7v5.22H9.9z"/></svg>'
 ICON={"strategy":"sc","research":"rc","data":"dc","execution":"ec"}
 NAME={k:k.capitalize()+" Compass" for k in ICON}
+import hashlib
+def V(f):
+    "Versión por contenido: el navegador baja el archivo nuevo en cuanto cambia."
+    return hashlib.sha1(open(f"{ROOT}/{f}","rb").read()).hexdigest()[:8]
 def sym(cls="",dot="",extra=""):
     "El grado: aro, línea y punto. Mismas proporciones que el manual."
     return f'<svg class="{cls}" viewBox="-61 -61 122 122" aria-hidden="true">{extra}<circle r="45.25" fill="none" stroke="currentColor" stroke-width="9.5"/><path d="M0-61V61" stroke="currentColor" stroke-width="7"/><circle class="pt" r="13.5" cy="-21" fill="currentColor" {dot}/></svg>'
@@ -170,7 +174,7 @@ def page(l):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121212">
 <link rel="preload" href="{b}f/id500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{b}m24.css">
+<link rel="stylesheet" href="{b}m24.css?v={V("m24.css")}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -186,7 +190,7 @@ def page(l):
 
 <section class="ask mist" id="evidencia"><div class="w"><div><h2>{E(t["qh"])}</h2><p class="lead" id="qp">{E(t["qp"])}</p>
 <div class="rng"><input type="range" id="lat" min="0" max="100" step="1" value="50" aria-label="{E(t["qlab"])}" aria-describedby="qp"><div class="ends"><span>{E(t["qa"])}</span><span>{E(t["qb"])}</span></div></div></div>
-<div class="read"><div class="inst">{sym("inst-s",'id="pt"')}<output for="lat" id="pct">50%</output></div><div id="res"><h3></h3><p></p><a class="tool" href="#"><img alt="" width="56" height="56" src="{b}../img/sc-icon.png"><span><small>{E(t["qstart"])}</small><b></b></span></a></div><p class="sr" id="live" aria-live="polite"></p><a class="dcta" id="todiag" href="{b}diagnostico/{LANGS[l][1]}"><span class="dck">{sym("dcs")}{E(t["xk"])}</span><b class="dch">{xhead(t["xh"])}</b><span class="dcp">{E(t["xp"])}</span><span class="dcgo">{E(t["xgo"])}<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></span></a></div></div></section>
+<div class="read"><div class="inst">{sym("inst-s",'id="pt"')}<output for="lat" id="pct">50%</output></div><div id="res"><h3></h3><p></p><a class="tool" href="#"><img alt="" width="56" height="56" src="{b}../img/sc-icon.png"><span><small>{E(t["qstart"])}</small><b></b></span></a></div><p class="sr" id="live" aria-live="polite"></p><a class="dcta" id="todiag" href="{b}diagnostico/{LANGS[l][1]}"><span class="dck">{sym("dcs").replace("<svg ",'<svg width="18" height="18" ',1)}{E(t["xk"])}</span><b class="dch">{xhead(t["xh"])}</b><span class="dcp">{E(t["xp"])}</span><span class="dcgo">{E(t["xgo"])}<i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></i></span></a></div></div></section>
 
 <section class="cost"><div class="w"><div class="hd"><h2>{E(t["ch"])}</h2><p class="lead">{E(t["cp"])}</p></div><ul>{cost}</ul></div></section>
 
@@ -210,7 +214,7 @@ def page(l):
 <p class="dstart"><a href="{b}diagnostico/{LANGS[l][1]}">{E(t["dstart"])}</a></p><p class="or"><a href="mailto:{MAIL}">{MAIL}</a><br>{E(t["orli"])} <a href="{LI_M}" {ext}>Meridiano 24</a>, <a href="{LI_J}" {ext}>Johana Mora Fonseca</a>, <a href="{LI_C}" {ext}>Carlos Gutiérrez</a></p></div></section>
 </main>
 <footer class="dark"><div class="w">{svg("logo-papel.svg",'class="fl" aria-hidden="true"')}<p>{E(t["made"])} <a href="{hub}">Compass by Meridiano 24</a></p><p><a href="mailto:{MAIL}">{MAIL}</a></p><p><a class="fli" href="{LI_M}" {ext}>{LIG}LinkedIn</a></p><p>© 2026 Meridiano 24. {E(t["rights"])}</p><label class="an"><input type="checkbox" data-anopt="1" checked> {E(t["an"])} <span id="umnote" aria-live="polite"></span></label></div></footer>
-<script type="application/json" id="d">{data}</script><script src="{b}m24.js" defer></script><script src="{b}um.js" defer></script>
+<script type="application/json" id="d">{data}</script><script src="{b}m24.js?v={V("m24.js")}" defer></script><script src="{b}um.js" defer></script>
 </body></html>'''
 if __name__=="__main__":
     for l,(_,p) in LANGS.items():
